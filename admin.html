@@ -287,6 +287,8 @@
 
       <div class="hud" role="toolbar" aria-label="Game status">
         <div class="stat"><small>Level</small><span id="hudLevel">1</span></div>
+        <div class="stat"><small>Jagah</small><span id="hudZone">Godown</span></div>
+        <div class="stat"><small>Chaabi</small><span id="hudKey">—</span></div>
         <div class="stat"><small>Targets bache</small><span id="hudTargets">3</span></div>
         <div class="stat"><small>Gems</small><span id="hudGems">0 / 3</span></div>
         <div class="stat"><small>Time</small><span id="hudTime">0:00</span></div>
@@ -527,7 +529,7 @@
               </div>
             </div>
           </div>
-          <p class="hint">Tip: Guard ke peeche se aao to wo dekh nahi payega. Deewar ke peeche chhupne se torch ki roshni ruk jaati hai. Savdhaan: jo guard tumhe dekh ke peeche padta hai, wo alert chillata hai — uske 5 tile ke andar wale guard "!" ke saath tumhari aakhri dekhi jagah par dhundhne aa jaate hain. Door wale guard alert nahi hote. Chhup ke kuch der na dikho to alert thanda pad jaata hai aur guard apni patrol par laut jaate hain. Total 100 level hain — level badhne par bodyguard badhte hain (Normal par zyada se zyada 7, Kathin difficulty par 8), aur Level 100 par Boss Kaal Bhai milega. Progress, stars aur awaaz ki settings apne aap save hoti hain.</p>
+          <p class="hint">Tip: Guard ke peeche se aao to wo dekh nahi payega. Deewar ke peeche chhupne se torch ki roshni ruk jaati hai. Savdhaan: jo guard tumhe dekh ke peeche padta hai, wo alert chillata hai — uske 5 tile ke andar wale guard "!" ke saath tumhari aakhri dekhi jagah par dhundhne aa jaate hain. Door wale guard alert nahi hote. <b>Body Alert:</b> ek guard mare to laash ke 5 tile ke andar wale guard "!" ke saath laash ki jagah dhundhne aa jayenge — maar ke turant wahan se hato! Jo guard baad me laash dekh lega, wo bhi alert phaila dega. Chhup ke kuch der na dikho to alert thanda pad jaata hai aur guard apni patrol par laut jaate hain. <b>Har 10 level par naya maidan aur naya twist:</b> Godown → Haveli (camera) → Jungle Camp (tez guard) → Factory (shield guard, 2 vaar) → Barf Wala Adda (chaabi-darwaza) → Kila (laser gate) → Train Yard (andhera + light switch) → Lab (camera+laser) → Purana Kila (tez+shield+darwaza) → Boss Ka Adda (sab mix). Total 100 level hain — level badhne par bodyguard badhte hain (Normal par zyada se zyada 7, Kathin difficulty par 8), aur Level 100 par Boss Kaal Bhai milega. Progress, stars aur awaaz ki settings apne aap save hoti hain.</p>
         </div>
 
         <aside class="panel" aria-label="Meme audio system">
@@ -910,6 +912,40 @@
        GAME ENGINE — top-down stealth (original art & code)
        ============================================================ */
     const TILE = 48, COLS = 14, ROWS = 10;
+    /* ============================================================
+       ZONES — har 10 level par naya maidan (ground change) aur
+       ek naya twist. Zone 1: Godown (seekho), 2: Haveli (camera),
+       3: Jungle Camp (tez guard), 4: Factory (shield guard),
+       5: Barf Wala Adda (chaabi-darwaza), 6: Kila (laser gate),
+       7: Train Yard (andhera + light switch), 8: Lab (camera+laser),
+       9: Purana Kila (tez+shield+darwaza), 10: Boss Ka Adda (sab mix).
+       Floor/wall rang aur chhoti sajawat har zone ki alag hai. */
+    const ZONES = [
+      { name: "Godown",        sub: "Pehla maidan — chhupna seekho",        floorA: "#1b2536", floorB: "#182130", wall: "#33465f", wallTop: "#46597a", accent: "#8fa3bd", dark: false, twists: [] },
+      { name: "Haveli",        sub: "Camera ki nazar se bacho",             floorA: "#2a2135", floorB: "#241c2e", wall: "#4a3a5e", wallTop: "#63507c", accent: "#c9a86a", dark: false, twists: ["camera"] },
+      { name: "Jungle Camp",   sub: "Ek guard bahut tez hai",               floorA: "#16281c", floorB: "#12231a", wall: "#2c4a34", wallTop: "#3d6647", accent: "#7fc46a", dark: false, twists: ["camera", "fast"] },
+      { name: "Factory",       sub: "Shield guard ko 2 vaar lagte hain",    floorA: "#26221a", floorB: "#201d16", wall: "#54492f", wallTop: "#72623f", accent: "#e0a83e", dark: false, twists: ["fast", "shield"] },
+      { name: "Barf Wala Adda", sub: "Chaabi wala guard, band darwaza",     floorA: "#22303e", floorB: "#1d2a36", wall: "#41586e", wallTop: "#5d7a94", accent: "#bfe6ff", dark: false, twists: ["shield", "door"] },
+      { name: "Kila",          sub: "Laser gate — timing se paar karo",     floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#e07840", dark: false, twists: ["door", "laser"] },
+      { name: "Train Yard",    sub: "Andhera hai — light switch dhundho",   floorA: "#141a24", floorB: "#10151f", wall: "#2c3646", wallTop: "#41506a", accent: "#ffd166", dark: true,  twists: ["laser", "lights"] },
+      { name: "Lab",           sub: "Camera + laser — dohra khatra",        floorA: "#1d2b2b", floorB: "#182424", wall: "#33524e", wallTop: "#48726b", accent: "#4fe0c0", dark: false, twists: ["camera", "laser"] },
+      { name: "Purana Kila",   sub: "Tez + shield + darwaza ek saath",      floorA: "#2e1f22", floorB: "#261a1d", wall: "#57383d", wallTop: "#755057", accent: "#e08a7a", dark: false, twists: ["fast", "shield", "door"] },
+      { name: "Boss Ka Adda",  sub: "Sab twists ek saath — aakhri chunauti", floorA: "#1a1426", floorB: "#150f20", wall: "#443257", wallTop: "#5d4675", accent: "#ff5147", dark: true,  twists: ["camera", "fast", "shield", "laser"] }
+    ];
+    const zoneIdxFor = n => Math.min(9, Math.max(0, Math.floor((n - 1) / 10)));
+    const zoneForLevel = n => ZONES[zoneIdxFor(n)];
+    const TWIST_TEXT = {
+      camera: "📷 Camera ghum raha hai — uski roshni me zyada der khade rahe to paas ke guard alert ho jayenge.",
+      fast: "⚡ Ek Tez Guard hai — wo aam guard se bahut tez bhagta hai.",
+      shield: "🛡️ Ek Shield Guard hai — use 2 vaar lagte hain, pehla vaar shield todta hai.",
+      door: "🔑 Ek guard ke paas chaabi hai — use maro, chaabi uthao, band darwaza kholo (shortcut milega).",
+      laser: "🔴 Laser gate ON/OFF hota hai — ON me paar kiya to guard alert ho jayenge. OFF ka wait karo.",
+      lights: "💡 Andhera hai — peela Light Switch dabao to 10 second roshni ho jayegi."
+    };
+    function twistTextFor(zone) {
+      if (!zone.twists.length) return "Naya twist: abhi koi nahi — bas chhup ke peeche se vaar karo.";
+      return zone.twists.map(t => TWIST_TEXT[t]).join(" ");
+    }
     const cv = document.getElementById("game");
     const ctx2 = cv.getContext("2d");
     const stage = document.getElementById("stage");
@@ -1018,7 +1054,7 @@
         ]
       },
       {
-        name: "Level 3 — Andheri Haveli",
+        name: "Level 3 — Andheri Gali",
         brief: "Mission: Paanch guards, tang galiyan. Sabse mushkil — har kadam soch ke. Saare gems = special achievement sound!",
         par: 130,
         walls: [[2,2,3,1],[7,1,1,3],[10,3,3,1],[4,5,4,1],[9,6,1,3],[2,7,3,1]],
@@ -1038,10 +1074,10 @@
     for (let n = 4; n <= 100; n++) {
       const gl = genLevelData(n);
       LEVELS.push({
-        name: n === 100 ? "Level 100 — Boss Kaal Bhai" : "Level " + n,
+        name: n === 100 ? "Level 100 — Boss Kaal Bhai" : "Level " + n + " — " + zoneForLevel(n).name,
         brief: n === 100
           ? "Mission: Aakhri ladai! Boss Kaal Bhai ko 3 vaar karke harao aur uske 4 bodyguard bhi khatm karo. Boss bada hai aur tez peecha karta hai."
-          : "Mission: " + gl.guards.length + " guards ko chhup ke khatm karo. Peeli roshni (torch cone) me dikhe to pakde jaoge. Gems bonus hain.",
+          : "Mission: " + zoneForLevel(n).name + " — " + zoneForLevel(n).sub + ". " + gl.guards.length + " guards ko chhup ke khatm karo. Peeli roshni (torch cone) me dikhe to pakde jaoge. Gems bonus hain.",
         par: gl.par,
         walls: gl.walls,
         player: gl.player,
@@ -1074,7 +1110,7 @@
             if (grid[y] && grid[y][x] !== undefined) grid[y][x] = 1;
       }
     }
-    const isWall = (tx, ty) => tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS || grid[ty][tx] === 1;
+    const isWall = (tx, ty) => tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS || grid[ty][tx] === 1 || grid[ty][tx] === 2;
 
     function bfsPath(sx, sy, tx, ty) {
       if (isWall(tx, ty) || (sx === tx && sy === ty)) return [];
@@ -1123,7 +1159,10 @@
       state: "menu", // menu | play | win | caught | pause
       player: null, guards: [], gems: [], boss: null,
       time: 0, kills: 0, gemsGot: 0, maxAlertSeen: 0,
-      keys: {}, winTimer: -1, shake: 0, bubble: null, wasHidden: false
+      keys: {}, winTimer: -1, shake: 0, bubble: null, wasHidden: false,
+      zone: ZONES[0], camera: null, camSeen: 0, camCool: 0,
+      door: null, keyDrop: null, hasKey: false,
+      laser: null, laserCool: 0, lightsOn: 0, switchTile: null
     };
 
     /* ---------------- Characters & voice settings ----------------
@@ -1283,7 +1322,8 @@
           charId: GUARD_DEFS[lk].charId,
           name: GUARD_DEFS[lk].name,
           bubble: null, lineAt: {}, invulnT: 0,
-          x: tileC(gd.spawn[0]), y: tileC(gd.spawn[1]), r: 15, speed: 74,
+          x: tileC(gd.spawn[0]), y: tileC(gd.spawn[1]), r: 15, speed: 74, hp: 1,
+          fast: false, shield: false, hasKey: false, discovered: false,
           waypoints: gd.waypoints, wp: 0, path: [], pauseT: 0, scanBase: 0,
           face: Math.PI / 2, alert: 0, dead: false, deadT: 0, spottedPlayed: false, scanDir: 1,
           mode: "patrol", lastSeen: null, loseT: 0, searchT: 0, repathT: 0, runPlayed: false,
@@ -1310,7 +1350,66 @@
         G.guards.push(b);
         G.boss = b;
       }
-      document.getElementById("missionText").textContent = L.brief;
+      /* ---- Zone + twists setup (ground change har 10 level) ---- */
+      const zone = zoneForLevel(idx + 1);
+      G.zone = zone;
+      G.camera = null; G.camSeen = 0; G.camCool = 0;
+      G.door = null; G.keyDrop = null; G.hasKey = false;
+      G.laser = null; G.laserCool = 0; G.lightsOn = 0; G.switchTile = null;
+      const plainGuards = G.guards.filter(g => !g.isBoss);
+      if (zone.twists.includes("fast") && plainGuards.length) {
+        const fg = plainGuards[0];
+        fg.fast = true; fg.speed = 108; fg.name = fg.name + " ⚡Tez";
+      }
+      if (zone.twists.includes("shield") && plainGuards.length >= 3) {
+        const sg = plainGuards[plainGuards.length - 1];
+        if (!sg.fast) { sg.shield = true; sg.hp = 2; sg.name = sg.name + " 🛡️"; }
+      }
+      if (zone.twists.includes("camera")) {
+        G.camera = { x: tileC(Math.floor(COLS / 2)), y: TILE * 0.5, ang: Math.PI / 2 };
+      }
+      if (zone.twists.includes("door")) {
+        // Band darwaza: andar ki deewar ka wo hissa jiske dono taraf
+        // khula rasta hai — khulne par shortcut banta hai, band hone
+        // par bhi level hamesha paar ho sakta hai (optional rasta).
+        let bestDoor = null, bestScore = -1;
+        for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) {
+          if (grid[y][x] !== 1) continue;
+          const horiz = !isWall(x - 1, y) && !isWall(x + 1, y);
+          const vert = !isWall(x, y - 1) && !isWall(x, y + 1);
+          if (!horiz && !vert) continue;
+          if (Math.hypot(x - L.player[0], y - L.player[1]) < 3) continue;
+          const score = -Math.hypot(x - COLS / 2, y - ROWS / 2) + ((idx * 7 + x * 3 + y) % 5);
+          if (score > bestScore) { bestScore = score; bestDoor = [x, y]; }
+        }
+        if (bestDoor) {
+          grid[bestDoor[1]][bestDoor[0]] = 2;
+          G.door = { tx: bestDoor[0], ty: bestDoor[1], x: tileC(bestDoor[0]), y: tileC(bestDoor[1]), open: false };
+          const kg = plainGuards[(idx + 1) % plainGuards.length];
+          if (kg) kg.hasKey = true;
+        }
+      }
+      if (zone.twists.includes("laser")) {
+        // Laser row: beech ki wo row jisme sabse zyada khuli jagah hai
+        let bestRow = 4, bestFree = -1;
+        for (let y = 3; y <= 6; y++) {
+          let free = 0;
+          for (let x = 1; x < COLS - 1; x++) if (!isWall(x, y)) free++;
+          if (free > bestFree) { bestFree = free; bestRow = y; }
+        }
+        G.laser = { ty: bestRow, y: tileC(bestRow) };
+      }
+      if (zone.twists.includes("lights")) {
+        // Light switch: player se door koi khula tile
+        let far = null, farD = -1;
+        for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) {
+          if (isWall(x, y)) continue;
+          const d = Math.hypot(x - L.player[0], y - L.player[1]);
+          if (d > farD) { farD = d; far = [x, y]; }
+        }
+        if (far) G.switchTile = { tx: far[0], ty: far[1], x: tileC(far[0]), y: tileC(far[1]) };
+      }
+      document.getElementById("missionText").textContent = "📍 " + zone.name + " — " + zone.sub + ". " + L.brief + " " + twistTextFor(zone);
       document.getElementById("btnPlay").textContent = "▶  " + L.name.split("—")[0].trim() + " Khelo";
       updateHUD();
     }
@@ -1363,7 +1462,7 @@
         const from = [Math.floor(g.x / TILE), Math.floor(g.y / TILE)];
         g.path = bfsPath(from[0], from[1], Math.floor(tgt.x / TILE), Math.floor(tgt.y / TILE)) || [];
       }
-      followPath(g, dt, (g.isBoss ? 140 : 126) * SETTINGS.guardSpeed * GD().chase);
+      followPath(g, dt, (g.isBoss ? 140 : (g.fast ? 168 : 126)) * SETTINGS.guardSpeed * GD().chase);
       const dLast = g.lastSeen ? Math.hypot(g.lastSeen.x - g.x, g.lastSeen.y - g.y) : 0;
       if (!seen && (g.loseT > 1.5 || (dLast < TILE * 0.5 && g.loseT > 0.4))) {
         g.mode = "search"; g.searchT = 2.6; g.scanBase = g.face; g.path = []; g.alerted = false;
@@ -1403,6 +1502,48 @@
         g.lastSeen = { x: seenPos.x, y: seenPos.y }; g.loseT = 0;
         g.alert = Math.max(g.alert, 0.65);
         g.mode = "alerted";
+      }
+    }
+    /* ============================================================
+       BODY ALERT — ek guard mare to uski laash ke aas-paas (alert
+       radius ke andar) wale guard "!" ke saath laash ki jagah par
+       dhundhne aa jaate hain; door wale guard alert NAHI hote.
+       Jo guard baad me ghumte hue laash ke paas (2.3 tile) aa jaye
+       aur laash dekh le, wo bhi wahi alert phaila deta hai — isliye
+       laash ke paas khade rehna khatarnak hai. Camera, laser aur
+       shield-tod par bhi yehi alertGuardsNear chalta hai. */
+    function alertGuardsNear(px, py, seenX, seenY, bubbleText) {
+      let first = null;
+      for (const g of G.guards) {
+        if (g.dead) continue;
+        if (Math.hypot(g.x - px, g.y - py) > TILE * GD().alertR) continue;
+        if (g.mode === "chase") { g.lastSeen = { x: seenX, y: seenY }; continue; }
+        g.alerted = true; g.alertT = 7; g.repathT = 0; g.path = [];
+        g.lastSeen = { x: seenX, y: seenY }; g.loseT = 0;
+        g.alert = Math.max(g.alert, 0.65);
+        g.mode = "alerted";
+        if (!first) first = g;
+      }
+      if (first && bubbleText) first.bubble = { name: first.name, text: bubbleText, left: 3 };
+      return !!first;
+    }
+    function bodyAlert(deadGuard) {
+      alertGuardsNear(deadGuard.x, deadGuard.y, deadGuard.x, deadGuard.y,
+        "Laash mili! Chor yahin kahin hai — dhoondho use!");
+    }
+    /* Laash ki khoj — patrol karta guard laash dekh le to alert */
+    function bodyDiscoveryStep() {
+      for (const g of G.guards) {
+        if (g.dead || g.mode === "chase" || g.mode === "alerted") continue;
+        for (const d of G.guards) {
+          if (!d.dead || d.discovered) continue;
+          if (Math.hypot(g.x - d.x, g.y - d.y) < TILE * 2.3 && losClear(g.x, g.y, d.x, d.y)) {
+            d.discovered = true;
+            g.bubble = { name: g.name, text: "Ye laash?! Sab alert ho jao!", left: 3 };
+            alertGuardsNear(d.x, d.y, d.x, d.y, null);
+            return;
+          }
+        }
       }
     }
     /* Alerted state — guard player ki aakhri dekhi jagah ki taraf
@@ -1597,10 +1738,35 @@
     function tryKill(g) {
       if (g.dead) return;
       if (g.isBoss) { bossHit(g); return; }
+      /* Shield guard: pehla vaar shield todta hai, guard nahi marta.
+         Shield tutne par guard alert chillata hai aur player peeche
+         dhakel jaata hai — dusra vaar tabhi lagega jab dobara paas jao. */
+      if (g.shield && g.hp > 1) {
+        g.hp--; G.shake = 0.25;
+        const p0 = G.player;
+        const ang0 = Math.atan2(p0.y - g.y, p0.x - g.x);
+        for (let s = 0; s < 6; s++) moveCircle(p0, Math.cos(ang0) * 8, Math.sin(ang0) * 8, p0.r);
+        if (G.player.hunt === g) G.player.hunt = null;
+        g.bubble = { name: g.name, text: "Meri shield?! Ab tu gaya!", left: 2.5 };
+        showBubble("Shield tut gaya! Ek vaar aur lagega.");
+        broadcastAlert(g, { x: p0.x, y: p0.y });
+        if (AudioSys.ensure()) { try { Synth.pop(AudioSys.ctx, AudioSys.master, {}); } catch (e) {} }
+        updateHUD();
+        return;
+      }
       g.dead = true; g.deadT = 0; G.kills++;
       if (G.player.hunt === g) G.player.hunt = null;
+      // Chaabi wale guard ke marne par chaabi neeche gir jaati hai
+      if (g.hasKey && G.door && !G.door.open) {
+        G.keyDrop = { x: g.x, y: g.y, ph: Math.random() * 6 };
+        showBubble("Chaabi gir gayi! Utha lo.");
+      }
       // Kill line background se BOLTI hai (level ki apni spoken line); na mile to purana kill sound
       if (!playScene("kill", "Stealth kill")) AudioSys.playTrigger("kill", "Stealth kill");
+      /* BODY ALERT: laash ke paas wale guard "!" ke saath dhundhne
+         aayenge — door wale alert nahi honge. Sab mar gaye hon to
+         alert ka koi matlab nahi. */
+      if (!G.guards.every(x => x.dead)) bodyAlert(g);
       updateHUD();
       if (G.guards.every(x => x.dead)) G.winTimer = 0.7;
     }
@@ -1619,6 +1785,7 @@
         playBossLine("defeat", "Boss haar gaya");
         g.dead = true; g.deadT = 0; G.kills++;
         showBubble("Boss Kaal Bhai gir gaya!");
+        if (!G.guards.every(x => x.dead)) bodyAlert(g);
       } else {
         playBossLine("hit", "Boss ko hit laga");
         g.alert = Math.max(g.alert, 0.85);
@@ -1697,6 +1864,71 @@
         }
       }
     }
+    /* ============================================================
+       HAZARDS — zone twists ka chalna: camera, laser gate, chaabi
+       uthana, darwaza kholna, light switch. Har frame loop se. */
+    function hazardsStep(dt) {
+      const p = G.player;
+      if (!p) return;
+      if (G.camCool > 0) G.camCool -= dt;
+      if (G.laserCool > 0) G.laserCool -= dt;
+      if (G.lightsOn > 0) G.lightsOn -= dt;
+      // Camera — sweep karta cone; player zyada der roshni me raha
+      // to paas ke guard alert ho jaate hain — pakda nahi jaata, sirf alert
+      if (G.camera) {
+        const cam = G.camera;
+        cam.ang = Math.PI / 2 + Math.sin(G.time * 0.65) * 1.05;
+        const dx = p.x - cam.x, dy = p.y - cam.y, dist = Math.hypot(dx, dy);
+        const angP = Math.atan2(dy, dx);
+        // LOS camera ke apne deewar-tile se nahi, thoda aage se check
+        // karo — warna upar wali deewar hi roshni rok degi
+        const sx = cam.x + Math.cos(angP) * TILE * 0.85, sy = cam.y + Math.sin(angP) * TILE * 0.85;
+        const inCone = dist < TILE * 5.5 && dist > TILE * 0.4 &&
+          Math.abs(angDiff(angP, cam.ang)) < 0.5 && losClear(sx, sy, p.x, p.y);
+        if (inCone && G.camCool <= 0) {
+          G.camSeen += dt;
+          if (G.camSeen > 0.55) {
+            G.camSeen = 0; G.camCool = 4; G.shake = Math.max(G.shake, 0.15);
+            showBubble("Camera ne dekh liya! Guard alert ho gaye!");
+            AudioSys.playTrigger("spotted", "Camera ne dekh liya");
+            alertGuardsNear(p.x, p.y, p.x, p.y, "Camera me dikha hai wo — idhar hi hai!");
+          }
+        } else G.camSeen = Math.max(0, G.camSeen - dt * 1.5);
+      }
+      // Laser gate — ON (2.4s) / OFF (1.5s) cycle; ON me band paar
+      // kiya to paas ke guard alert
+      if (G.laser) {
+        const on = (G.time % 3.9) < 2.4;
+        G.laser.on = on;
+        if (on && G.laserCool <= 0 && Math.abs(p.y - G.laser.y) < 11 && p.x > TILE && p.x < cv.width - TILE) {
+          G.laserCool = 3.5; G.shake = Math.max(G.shake, 0.2);
+          showBubble("Laser touch ho gaya! Guard alert ho gaye!");
+          AudioSys.playTrigger("spotted", "Laser touch");
+          alertGuardsNear(p.x, p.y, p.x, p.y, "Laser wala area — chor wahi hai!");
+        }
+      }
+      // Chaabi uthana
+      if (G.keyDrop && Math.hypot(G.keyDrop.x - p.x, G.keyDrop.y - p.y) < TILE * 0.55) {
+        G.keyDrop = null; G.hasKey = true;
+        showBubble("Chaabi mil gayi! Ab band darwaza khulega.");
+        AudioSys.playClip(CLIPS.find(c => c.id === "uti2"), "Chaabi mili");
+        updateHUD();
+      }
+      // Darwaza kholna — chaabi ke saath darwaze ke paas jao
+      if (G.door && !G.door.open && G.hasKey && Math.hypot(G.door.x - p.x, G.door.y - p.y) < TILE * 1.05) {
+        G.door.open = true;
+        grid[G.door.ty][G.door.tx] = 0;
+        showBubble("Darwaza khul gaya! Shortcut mil gaya.");
+        if (AudioSys.ensure()) { try { Synth.slideUp(AudioSys.ctx, AudioSys.master, {}); } catch (e) {} }
+        updateHUD();
+      }
+      // Light switch — peele switch par khade ho to 10s roshni
+      if (G.switchTile && G.lightsOn <= 0 && Math.hypot(G.switchTile.x - p.x, G.switchTile.y - p.y) < TILE * 0.5) {
+        G.lightsOn = 10;
+        showBubble("Light ON! 10 second roshni hai.");
+        if (AudioSys.ensure()) { try { Synth.pop(AudioSys.ctx, AudioSys.master, {}); } catch (e) {} }
+      }
+    }
     function winLevel() {
       G.state = "win";
       const L = LEVELS[G.levelIdx];
@@ -1726,6 +1958,8 @@
     function updateHUD() {
       const L = LEVELS[G.levelIdx];
       document.getElementById("hudLevel").textContent = L.name;
+      document.getElementById("hudZone").textContent = (G.zone ? G.zone.name : zoneForLevel(G.levelIdx + 1).name);
+      document.getElementById("hudKey").textContent = G.hasKey ? "🔑 Mil gayi" : (G.door && !G.door.open ? "🔒 Band darwaza" : "—");
       document.getElementById("hudTargets").textContent = G.guards.filter(g => !g.dead).length;
       document.getElementById("hudGems").textContent = G.gemsGot + " / " + L.gems.length;
       document.getElementById("hudTime").textContent = fmtTime(G.time);
@@ -2156,10 +2390,40 @@
       ctx2.save();
       ctx2.clearRect(0, 0, cv.width, cv.height);
       if (G.shake > 0) ctx2.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
-      // floor
+      // floor — zone ke rang + halki sajawat (har zone alag maidan)
+      const zone = G.zone || ZONES[0];
+      const zi = ZONES.indexOf(zone);
       for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-        ctx2.fillStyle = (x + y) % 2 ? "#182130" : "#1b2536";
+        ctx2.fillStyle = (x + y) % 2 ? zone.floorA : zone.floorB;
         ctx2.fillRect(x * TILE, y * TILE, TILE, TILE);
+        // deterministic chhoti sajawat — zone ke accent rang me
+        const h = (x * 73 + y * 149 + zi * 57) % 11;
+        if (h === 0 && grid[y] && grid[y][x] === 0) {
+          ctx2.save();
+          ctx2.strokeStyle = zone.accent; ctx2.fillStyle = zone.accent;
+          ctx2.globalAlpha = 0.16; ctx2.lineWidth = 2;
+          const cxp = x * TILE + TILE / 2, cyp = y * TILE + TILE / 2;
+          if (zi === 2) { // Jungle — ghaas
+            ctx2.beginPath();
+            ctx2.moveTo(cxp - 6, cyp + 7); ctx2.lineTo(cxp - 3, cyp - 6);
+            ctx2.moveTo(cxp, cyp + 7); ctx2.lineTo(cxp + 1, cyp - 8);
+            ctx2.moveTo(cxp + 6, cyp + 7); ctx2.lineTo(cxp + 5, cyp - 5);
+            ctx2.stroke();
+          } else if (zi === 4) { // Barf — snow dots
+            ctx2.beginPath(); ctx2.arc(cxp - 5, cyp - 3, 2.4, 0, Math.PI * 2); ctx2.arc(cxp + 6, cyp + 4, 1.8, 0, Math.PI * 2); ctx2.fill();
+          } else if (zi === 7) { // Lab — plus nishan
+            ctx2.beginPath();
+            ctx2.moveTo(cxp - 6, cyp); ctx2.lineTo(cxp + 6, cyp);
+            ctx2.moveTo(cxp, cyp - 6); ctx2.lineTo(cxp, cyp + 6);
+            ctx2.stroke();
+          } else if (zi === 1) { // Haveli — heera (diamond)
+            ctx2.beginPath();
+            ctx2.moveTo(cxp, cyp - 8); ctx2.lineTo(cxp + 6, cyp); ctx2.lineTo(cxp, cyp + 8); ctx2.lineTo(cxp - 6, cyp); ctx2.closePath(); ctx2.stroke();
+          } else { // baaki zones — chhota crate/gola nishan
+            ctx2.strokeRect(cxp - 6, cyp - 6, 12, 12);
+          }
+          ctx2.restore();
+        }
       }
       // vision cones (under characters)
       for (const g of G.guards) {
@@ -2173,6 +2437,19 @@
         ctx2.beginPath();
         ctx2.moveTo(g.x, g.y);
         ctx2.arc(g.x, g.y, range, g.face - 0.72, g.face + 0.72);
+        ctx2.closePath(); ctx2.fill();
+      }
+      // camera cone (zone twist) — neeli roshni, pakde jaane par laal
+      if (G.camera) {
+        const cam = G.camera, range = TILE * 5.5;
+        const grad = ctx2.createRadialGradient(cam.x, cam.y, 8, cam.x, cam.y, range);
+        const hotC = G.camSeen > 0.12;
+        grad.addColorStop(0, hotC ? "rgba(255,80,60,.42)" : "rgba(110,180,255,.30)");
+        grad.addColorStop(1, "rgba(110,180,255,0)");
+        ctx2.fillStyle = grad;
+        ctx2.beginPath();
+        ctx2.moveTo(cam.x, cam.y);
+        ctx2.arc(cam.x, cam.y, range, cam.ang - 0.5, cam.ang + 0.5);
         ctx2.closePath(); ctx2.fill();
       }
       // tap marker
@@ -2191,12 +2468,71 @@
         ctx2.fillStyle = "#a7fff2"; ctx2.fillRect(-s / 3.2, -s / 3.2, s * 0.62, s * 0.62);
         ctx2.restore();
       }
-      // walls
+      // walls — zone ke rang; grid 2 = band darwaza (chaabi se khulta hai)
       for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-        if (!grid[y] || grid[y][x] !== 1) continue;
-        ctx2.fillStyle = "#33465f"; ctx2.fillRect(x * TILE, y * TILE, TILE, TILE);
-        ctx2.fillStyle = "#46597a"; ctx2.fillRect(x * TILE, y * TILE, TILE, 7);
+        if (!grid[y]) continue;
+        if (grid[y][x] === 2) {
+          ctx2.fillStyle = "#6b4a1f"; ctx2.fillRect(x * TILE, y * TILE, TILE, TILE);
+          ctx2.fillStyle = "#8a6228"; ctx2.fillRect(x * TILE + 4, y * TILE + 4, TILE - 8, TILE - 8);
+          ctx2.strokeStyle = "#4a3312"; ctx2.lineWidth = 2;
+          ctx2.strokeRect(x * TILE + 9, y * TILE + 9, TILE - 18, TILE - 18);
+          ctx2.fillStyle = "#ffd166";
+          ctx2.beginPath(); ctx2.arc(x * TILE + TILE / 2, y * TILE + TILE / 2 - 3, 5, 0, Math.PI * 2); ctx2.fill();
+          ctx2.fillRect(x * TILE + TILE / 2 - 2, y * TILE + TILE / 2, 4, 8);
+          continue;
+        }
+        if (grid[y][x] !== 1) continue;
+        ctx2.fillStyle = zone.wall; ctx2.fillRect(x * TILE, y * TILE, TILE, TILE);
+        ctx2.fillStyle = zone.wallTop; ctx2.fillRect(x * TILE, y * TILE, TILE, 7);
         ctx2.fillStyle = "rgba(0,0,0,.25)"; ctx2.fillRect(x * TILE, y * TILE + TILE - 5, TILE, 5);
+      }
+      // camera body — upar wali deewar par ghumta hua dibba
+      if (G.camera) {
+        const cam = G.camera;
+        ctx2.save(); ctx2.translate(cam.x, cam.y);
+        ctx2.fillStyle = "#10151c"; ctx2.fillRect(-13, -9, 26, 18);
+        ctx2.strokeStyle = G.camSeen > 0.12 ? "#ff5147" : "#6eb4ff"; ctx2.lineWidth = 2;
+        ctx2.strokeRect(-13, -9, 26, 18);
+        ctx2.rotate(cam.ang - Math.PI / 2);
+        ctx2.fillStyle = "#6eb4ff"; ctx2.beginPath(); ctx2.arc(0, 12, 4.5, 0, Math.PI * 2); ctx2.fill();
+        ctx2.restore();
+      }
+      // laser gate — ON me laal beam, OFF me halki dotted line
+      if (G.laser) {
+        const ly = G.laser.y, on = G.laser.on !== false;
+        ctx2.save();
+        ctx2.fillStyle = "#3a3f46";
+        ctx2.fillRect(TILE - 6, ly - 10, 12, 20); ctx2.fillRect(cv.width - TILE - 6, ly - 10, 12, 20);
+        if (on) {
+          ctx2.strokeStyle = "rgba(255,40,40,.28)"; ctx2.lineWidth = 7;
+          ctx2.beginPath(); ctx2.moveTo(TILE, ly); ctx2.lineTo(cv.width - TILE, ly); ctx2.stroke();
+          ctx2.strokeStyle = "#ff2d2d"; ctx2.lineWidth = 2.5;
+          ctx2.beginPath(); ctx2.moveTo(TILE, ly); ctx2.lineTo(cv.width - TILE, ly); ctx2.stroke();
+        } else {
+          ctx2.strokeStyle = "rgba(255,120,120,.4)"; ctx2.lineWidth = 1.5; ctx2.setLineDash([5, 7]);
+          ctx2.beginPath(); ctx2.moveTo(TILE, ly); ctx2.lineTo(cv.width - TILE, ly); ctx2.stroke();
+          ctx2.setLineDash([]);
+        }
+        ctx2.restore();
+      }
+      // light switch — peeli plate (andhere wale zone me)
+      if (G.switchTile) {
+        const sw = G.switchTile, pulse = G.lightsOn > 0 ? 0.35 : 0.75 + Math.sin(G.time * 4) * 0.2;
+        ctx2.save(); ctx2.translate(sw.x, sw.y);
+        ctx2.fillStyle = "rgba(255,209,102," + pulse + ")";
+        ctx2.fillRect(-11, -11, 22, 22);
+        ctx2.fillStyle = "#191104"; ctx2.font = "900 13px Archivo, sans-serif"; ctx2.textAlign = "center"; ctx2.textBaseline = "middle";
+        ctx2.fillText("💡", 0, 1);
+        ctx2.restore();
+      }
+      // giri hui chaabi — sunehri, bob karti hui
+      if (G.keyDrop) {
+        const kd = G.keyDrop, bob = Math.sin(G.time * 3 + kd.ph) * 3;
+        ctx2.save(); ctx2.translate(kd.x, kd.y + bob);
+        ctx2.strokeStyle = "#ffd166"; ctx2.lineWidth = 3.5;
+        ctx2.beginPath(); ctx2.arc(-5, 0, 6, 0, Math.PI * 2); ctx2.stroke();
+        ctx2.beginPath(); ctx2.moveTo(1, 0); ctx2.lineTo(13, 0); ctx2.moveTo(8, 0); ctx2.lineTo(8, 5); ctx2.moveTo(13, 0); ctx2.lineTo(13, 6); ctx2.stroke();
+        ctx2.restore();
       }
       // guards — har guard ka apna cartoon look; boss bada (1.5x)
       for (const g of G.guards) {
@@ -2222,6 +2558,25 @@
             ctx2.beginPath(); ctx2.arc(g.x - 12 + i * 12, g.y - 62, 4, 0, Math.PI * 2); ctx2.fill();
           }
         }
+        // shield guard — chaandi ki shield ring + bachi hui taakat ke nishan
+        if (g.shield) {
+          ctx2.strokeStyle = g.hp > 1 ? "rgba(210,225,240,.9)" : "rgba(210,225,240,.30)";
+          ctx2.lineWidth = 2.5;
+          ctx2.beginPath(); ctx2.arc(g.x, g.y, 21, -0.6, Math.PI + 0.6); ctx2.stroke();
+          if (g.hp < 2) {
+            ctx2.fillStyle = "#d2e1f0";
+            ctx2.beginPath(); ctx2.arc(g.x, g.y - 62, 4, 0, Math.PI * 2); ctx2.fill();
+          }
+        }
+        // chaabi wale guard ke upar sunehri chaabi ka nishan
+        if (g.hasKey && G.door && !G.door.open) {
+          const kb = Math.sin(G.time * 3 + g.x) * 2;
+          ctx2.save(); ctx2.translate(g.x + 16, g.y - 34 + kb);
+          ctx2.strokeStyle = "#ffd166"; ctx2.lineWidth = 2.5;
+          ctx2.beginPath(); ctx2.arc(-3, 0, 4, 0, Math.PI * 2); ctx2.stroke();
+          ctx2.beginPath(); ctx2.moveTo(1, 0); ctx2.lineTo(9, 0); ctx2.moveTo(6, 0); ctx2.lineTo(6, 4); ctx2.stroke();
+          ctx2.restore();
+        }
         // alert meter
         if (g.alert > 0.03) {
           const w = 36;
@@ -2244,6 +2599,26 @@
         drawHeroSprite(ctx2, p.x, p.y, p.face, p.moving, G.time);
         if (G.bubble && G.bubble.left > 0) drawSpeechBubble(p.x, p.y - 54, G.bubble.text, "Chhupa Bhai");
       }
+      // andhera (Train Yard / Boss Ka Adda) — light switch ON ho to
+      // andhera hat jaata hai; warna sirf aas-paas halki roshni
+      if (zone.dark && !(G.lightsOn > 0)) {
+        ctx2.fillStyle = "rgba(2,5,10,.58)";
+        ctx2.fillRect(0, 0, cv.width, cv.height);
+        ctx2.save();
+        ctx2.globalCompositeOperation = "lighter";
+        const glow = (x, y, r, a) => {
+          const gr = ctx2.createRadialGradient(x, y, 6, x, y, r);
+          gr.addColorStop(0, "rgba(255,225,150," + a + ")");
+          gr.addColorStop(1, "rgba(255,225,150,0)");
+          ctx2.fillStyle = gr;
+          ctx2.beginPath(); ctx2.arc(x, y, r, 0, Math.PI * 2); ctx2.fill();
+        };
+        if (p) glow(p.x, p.y, 105, 0.30);
+        for (const g of G.guards) if (!g.dead) glow(g.x, g.y, 80, 0.16);
+        if (G.switchTile) glow(G.switchTile.x, G.switchTile.y, 55, 0.35);
+        ctx2.restore();
+        if (p) drawHeroSprite(ctx2, p.x, p.y, p.face, p.moving, G.time);
+      }
       ctx2.restore();
     }
 
@@ -2265,6 +2640,8 @@
         playerStep(dt);
         for (const g of G.guards) guardStep(g, dt);
         visionStep(dt);
+        if (G.state === "play") bodyDiscoveryStep();
+        if (G.state === "play") hazardsStep(dt);
         if (G.state === "play") hideStep();
         if (G.state === "play") checkGems();
         if (G.winTimer > 0) { G.winTimer -= dt; if (G.winTimer <= 0) { G.winTimer = -1; winLevel(); } }
@@ -2399,7 +2776,7 @@
         const b = document.createElement("button");
         b.type = "button"; b.className = "btn" + (i === G.levelIdx ? " primary" : "");
         b.disabled = i >= maxOpen;
-        b.title = L.name;
+        b.title = L.name + " • " + zoneForLevel(i + 1).name + " — " + zoneForLevel(i + 1).sub;
         const st = G.stars[i] || 0;
         b.innerHTML = (i + 1) + (i >= maxOpen ? " 🔒" : "") + "<small class='" + (st ? "" : "none") + "'>" + (st ? "★".repeat(st) : "—") + "</small>";
         b.addEventListener("click", () => startLevel(i));
