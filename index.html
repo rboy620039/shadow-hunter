@@ -453,6 +453,53 @@
         .hud .stat { font-size: 12px; padding: 5px 6px; }
       }
     </style>
+
+    <style>
+      /* ============================================================
+         v14 — 5 ADDITIONS: Daily Rewards, Achievements, Secret Room,
+         Local Leaderboard, Boss Special Rewards + har 100 level
+         band ka naya twist. Premium compact phone UI — bade saaf
+         button, koi kata text nahi, game jaldi dikhe.
+         ============================================================ */
+      .reward-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; background:linear-gradient(180deg,var(--bar-2),var(--bar)); border:1px solid var(--bar-line); border-radius:16px; padding:9px; box-shadow:var(--shadow-lg); margin-bottom:12px; }
+      .rbtn { flex:1 1 120px; min-height:48px; border-radius:12px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.07); color:var(--bar-ink); font:inherit; font-weight:800; font-size:14.5px; cursor:pointer; padding:10px 8px; position:relative; line-height:1.25; }
+      .rbtn:hover { border-color:var(--accent-2); background:rgba(255,255,255,.13); }
+      .rbtn .dot { display:inline-grid; place-items:center; min-width:20px; height:20px; border-radius:999px; background:#e5484d; color:#fff; font-size:12px; font-weight:900; padding:0 5px; margin-left:4px; vertical-align:1px; }
+      .rbtn small { display:block; font-size:11px; color:var(--bar-soft); font-weight:700; margin-top:2px; }
+      .band-chip { flex:1 1 100%; background:rgba(245,163,1,.14); border:1px solid rgba(245,163,1,.45); color:#ffd88a; border-radius:11px; padding:8px 12px; font-size:13px; font-weight:800; line-height:1.45; }
+      .band-chip b { color:#fff; }
+      .rbtn .dot[hidden] { display:none; }
+      @media (max-width:700px){ .reward-bar{padding:7px;gap:6px;margin-bottom:10px;border-radius:14px} .rbtn{flex:1 1 44%;min-height:44px;font-size:13.5px;padding:8px 6px} .band-chip{font-size:12px;padding:7px 10px} }
+      .ach-toast { position:absolute; top:10px; left:50%; transform:translate(-50%,-16px); z-index:6; background:linear-gradient(180deg,#ffb62e,#e8930c); color:#1d1200; font-weight:900; font-size:14.5px; border-radius:999px; padding:10px 18px; box-shadow:0 12px 30px rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; max-width:92%; text-align:center; line-height:1.35; }
+      .ach-toast.show { opacity:1; transform:translate(-50%,0); }
+      @media (prefers-reduced-motion: reduce){ .ach-toast{transition:none} }
+      .rw-wrap { width:min(600px,97%); max-height:64vh; overflow-y:auto; display:grid; gap:10px; text-align:left; padding:2px; }
+      .rw-tabs { display:flex; gap:7px; flex-wrap:wrap; width:min(600px,97%); }
+      .rw-tabs .btn { flex:1 1 110px; min-height:46px; font-size:14px; }
+      .rw-tabs .btn.active { background:#f5a301; border-color:#f5a301; color:#191104; }
+      .rw-sec { display:none; gap:10px; }
+      .rw-sec.active { display:grid; }
+      .rw-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:15px; padding:13px 14px; display:grid; gap:9px; }
+      .rw-card h3 { font-size:15.5px; color:#f5a301; letter-spacing:.4px; }
+      .rw-card p { max-width:none; text-align:left; font-size:13.5px; }
+      .daily-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+      @media (max-width:520px){ .daily-grid{grid-template-columns:repeat(4,1fr)} }
+      .day-cell { background:#10151c; border:1px solid #3a4656; border-radius:11px; padding:8px 4px; text-align:center; font-size:12px; font-weight:800; color:#c6d2de; line-height:1.35; }
+      .day-cell b { display:block; color:#f5a301; font-size:14px; }
+      .day-cell.done { border-color:#2fe6c8; color:#a9f5e6; }
+      .day-cell.today { border-color:#f5a301; box-shadow:inset 0 0 0 1px #f5a301; color:#fff; }
+      .ach-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      @media (max-width:520px){ .ach-grid{grid-template-columns:1fr} }
+      .ach-item { display:flex; gap:10px; align-items:flex-start; background:#10151c; border:1px solid #3a4656; border-radius:12px; padding:10px 12px; }
+      .ach-item .a-ico { font-size:22px; line-height:1.2; flex:none; }
+      .ach-item.locked { opacity:.55; }
+      .ach-item b { display:block; font-size:14px; color:#f2f5f8; line-height:1.3; }
+      .ach-item span { display:block; font-size:12px; color:#9fb0c0; font-weight:700; line-height:1.4; margin-top:2px; }
+      .ach-item .a-prog { color:#f5a301; }
+      .board-row { display:flex; justify-content:space-between; align-items:center; gap:10px; background:#10151c; border:1px solid #3a4656; border-radius:11px; padding:9px 13px; font-size:13.5px; font-weight:700; color:#c6d2de; }
+      .board-row b { color:#f5a301; font-size:15px; white-space:nowrap; }
+      .board-row.top { border-color:#f5a301; }
+    </style>
   </head>
   <body>
     <div class="wrap">
@@ -468,6 +515,10 @@
         <span>⚡ Har 10 Level <b>Naya Twist</b></span>
         <span>👑 Har 50 Mini-Boss · Har 100 <b>Bada Boss</b></span>
         <span>🪙 Jeet par <b>Coin + Dress Unlock</b></span>
+        <span>🎁 <b>Daily</b> Reward</span>
+        <span>🏆 <b>Achievement</b> Badge</span>
+        <span>🗝️ <b>Secret</b> Khazana</span>
+        <span>👑 Boss <b>Special Reward</b></span>
       </div>
 
       <div class="hud" role="toolbar" aria-label="Game status">
@@ -494,10 +545,20 @@
         <div class="bubble" id="bubbleText">Chhup ke aana, peeche se vaar — yehi mera style hai!</div>
       </div>
 
+
+      <div class="reward-bar" aria-label="Daily reward, achievement, record aur boss reward">
+        <button class="rbtn" id="btnDaily" type="button">🎁 Daily Reward<span class="dot" id="dailyDot" hidden>!</span><small id="dailySub">Roz ka inaam</small></button>
+        <button class="rbtn" id="btnAch" type="button">🏆 Achievements<small id="achSub">Badge: 0 mile</small></button>
+        <button class="rbtn" id="btnBoard" type="button">🏅 Mera Record<small>Sirf isi phone ka</small></button>
+        <button class="rbtn" id="btnBossR" type="button">👑 Boss Rewards<small id="bossSub">Khaas inaam</small></button>
+        <div class="band-chip" id="bandChip">🎲 Level Band Twist: —</div>
+      </div>
+
       <div class="layout">
         <div>
           <div class="stage" id="stage">
             <canvas id="game" width="768" height="576" aria-label="Shadow Hunter game board"></canvas>
+            <div class="ach-toast" id="achToast" role="status" aria-live="polite"></div>
 
             <div class="overlay show" id="ovStart">
               <h2 id="gameTitleStart">Shadow <span class="amber">Hunter</span></h2>
@@ -519,6 +580,7 @@
               <h2>Mission <span class="amber">Complete!</span></h2>
               <div class="stars" id="winStars">★★★</div>
               <p id="winText">Saare target khatm.</p>
+              <p id="winExtra" style="color:#ffd88a"></p>
               <div class="row">
                 <button class="btn" id="btnWinRetry" type="button">Phir Se</button>
                 <button class="btn primary" id="btnNext" type="button">Agla Level →</button>
@@ -547,6 +609,56 @@
               <div class="lvl-list" id="lvlList"></div>
               <div class="row">
                 <button class="btn" id="btnLevelsClose" type="button">Band Karo</button>
+              </div>
+            </div>
+
+
+            <div class="overlay" id="ovRewards">
+              <h2>Rewards <span class="amber">&amp; Record</span></h2>
+              <div class="rw-tabs" role="tablist" aria-label="Rewards sections">
+                <button class="btn active" type="button" data-rtab="daily">🎁 Daily</button>
+                <button class="btn" type="button" data-rtab="ach">🏆 Badge</button>
+                <button class="btn" type="button" data-rtab="board">🏅 Record</button>
+                <button class="btn" type="button" data-rtab="boss">👑 Boss</button>
+              </div>
+              <div class="rw-wrap">
+                <section class="rw-sec active" id="rtab-daily">
+                  <div class="rw-card">
+                    <h3>🎁 Daily Rewards — 7 Din Streak</h3>
+                    <p id="dailyInfo">Har roz pehli baar claim karne par coins milte hain. Ek din me dobara claim nahi hota. Ek din miss ho jaye to streak Day 1 se phir shuru hoti hai.</p>
+                    <div class="daily-grid" id="dailyGrid"></div>
+                    <div class="row" style="justify-content:flex-start">
+                      <button class="btn primary" id="btnClaimDaily" type="button">🎁 Aaj Ka Reward Lo</button>
+                    </div>
+                    <p id="dailyMsg"></p>
+                  </div>
+                </section>
+                <section class="rw-sec" id="rtab-ach">
+                  <div class="rw-card">
+                    <h3>🏆 Achievements — Badge List</h3>
+                    <p id="achInfo">Level, boss, gem, ghost mission, secret khazana aur coins ke kaam par badge milte hain. Naya badge milte hi screen par saaf dikhega aur yahan hamesha save rahega.</p>
+                    <div class="ach-grid" id="achGrid"></div>
+                  </div>
+                </section>
+                <section class="rw-sec" id="rtab-board">
+                  <div class="rw-card">
+                    <h3>🏅 Leaderboard — Sirf Isi Phone Ka Record</h3>
+                    <p><b style="color:#ffd88a">Saaf baat:</b> ye leaderboard <b>sirf isi phone/device</b> par khele gaye tumhare apne best record ka hai. Koi online ya global player nahi hai, koi nakli naam nahi dikhaya gaya hai.</p>
+                    <div id="boardList" style="display:grid;gap:7px"></div>
+                    <h3 style="margin-top:6px">⭐ Tumhari Best Runs (Top 5)</h3>
+                    <div id="runList" style="display:grid;gap:7px"></div>
+                  </div>
+                </section>
+                <section class="rw-sec" id="rtab-boss">
+                  <div class="rw-card">
+                    <h3>👑 Boss Special Rewards</h3>
+                    <p>Mini-Boss (har 50 level) harane par <b style="color:#ffd88a">+150 khaas coins</b> aur badge; Bada Boss (har 100 level) harane par <b style="color:#ffd88a">+400 khaas coins</b>, badge aur dress ke liye utne hi extra lifetime coins. <b style="color:#ffd88a">Har boss ka special reward sirf ek baar</b> milta hai — wahi boss dobara harane par special reward phir nahi milega (aam jeet coins milte rahenge).</p>
+                    <div id="bossList" style="display:grid;gap:7px"></div>
+                  </div>
+                </section>
+              </div>
+              <div class="row">
+                <button class="btn primary" id="btnRewardsClose" type="button">Band Karo</button>
               </div>
             </div>
 
@@ -738,6 +850,17 @@
                 <b><span class="g-ico">⭐</span> Gems, Stars aur Coins</b>
                 <p>Raste ke <b>gems bonus</b> hain — saare gems aur tez finish par zyada stars milte hain. Har jeet par <b>coins</b> milte hain; coins jama karke Chhupa Bhai ki <b>nayi dress aur topi unlock</b> hoti hai (Dress button se badlo). Mission bhi badalte hain — kabhi saare gems, kabhi bina alert hue (Ghost) jeetna hota hai. Progress aur settings <b>apne aap save</b> hoti hain.</p>
               </div>
+            <div class="g-card">
+                <b><span class="g-ico">🎁</span> Daily, Badge aur Secret Khazana</b>
+                <p>Roz <b>Daily Reward</b> claim karo — 7 din streak par sabse bada inaam. Kaam pura karne par <b>Achievement badge</b> milte hain. Kuch levels me <b>chhupa secret khazana</b> hota hai — maidan ke kone-kone dhundho, paas jaane par sunehra chest chamkega, khazana milte hi coins milenge (har level ka khazana ek hi baar). <b>Boss</b> harane par khaas special reward bhi ek hi baar milta hai.</p>
+              </div>
+              <div class="g-card">
+                <b><span class="g-ico">🏅</span> Leaderboard — Sirf Isi Phone Ka</b>
+                <p><b>Mera Record</b> me tumhara apna best score, sabse uncha level, stars aur coins dikhte hain — sirf isi phone ka record hai, koi nakli global player nahi hai. Har <b>100 level ke band</b> me naya twist aata hai (neeche dekho), taaki 1000 level boring na lage.</p>
+              </div>
+            </div>
+            <div class="zone-strip" aria-label="Har 100 level band ka twist">
+              <span>1–100 · Shuruaat Yug 🎯</span><span>101–200 · Tez Sheher ⚡ Guard tez</span><span>201–300 · Shield Yug 🛡️ Ek aur shield guard</span><span>301–400 · Andhera Yug 🌙 Har maidan andhera + light switch</span><span>401–500 · Laser Yug 🔴 Har maidan laser</span><span>501–600 · Safar Tez ✈️ Ek aur tez guard</span><span>601–700 · Door Drishti Yug 🦅 Guard door tak dekhe</span><span>701–800 · Toofan Yug 🌪️ Tez + shield</span><span>801–900 · Barf Andhera ❄️ Andhera + laser</span><span class="hot">901–1000 · Maha Kaal Yug 👑 Saare twist ek saath</span>
             </div>
             <div class="zone-strip" aria-label="1000 level ke hisse">
               <span>1–100 · 10 Maidan</span><span>101–200 · Naya Sheher ⚡</span><span>201–300 · Shield · Chaabi · Laser 🛡️🔑</span><span>301–400 · Andhera + Light Switch 💡</span><span>401–500 · Sab Twist Mix</span><span>501–600 · Safar ✈️</span><span>601–700 · Samundar 🌊</span><span>701–800 · Pahad-Jungle ⛰️</span><span>801–900 · Registan-Barf Mix ❄️</span><span>901–1000 · Maha Kaal Final 👑</span><span>Har 50 Level · Mini-Boss</span><span class="hot">Har 100 Level · Bada Boss 👑</span>
@@ -1641,8 +1764,184 @@
       door: null, keyDrop: null, hasKey: false,
       laser: null, laserCool: 0, lightsOn: 0, switchTile: null,
       mission: "targets", gemMissionTold: false,
-      coins: 0, coinsEarned: 0, outfit: 0
+      coins: 0, coinsEarned: 0, outfit: 0,
+      /* v14 — 5 additions ka save data (purana save safe rehta hai,
+         naye fields na hon to default lagte hain) */
+      daily: { lastClaim: "", streak: 0, bestStreak: 0, totalClaimed: 0 },
+      achUnlocked: {},            // achievementId -> date string
+      stats: { kills: 0, gems: 0, ghosts: 0 },
+      doneLevels: {},             // level number -> true (distinct complete)
+      secretClaimed: {},          // level number -> true (khazana ek baar)
+      bossClaimed: {},            // boss level number -> "mini"|"big"
+      runs: [],                   // best runs (isi phone ka record)
+      secret: null,               // is level ka chhupa khazana
+      band: 0, bandDark: false, bandInfo: null,
+      bossRewardMsg: "", secretMsg: ""
     };
+
+
+    /* ============================================================
+       v14 — 5 ADDITIONS: data aur helpers
+       ============================================================ */
+    const DAILY_REWARDS = [50, 75, 100, 125, 150, 200, 300];
+    function dstrOf(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function todayStr() { return dstrOf(new Date()); }
+    function dailyState() {
+      const t = todayStr();
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const yStr = dstrOf(y);
+      const d = G.daily;
+      if (d.lastClaim === t) return { canClaim: false, dayIdx: (Math.max(1, d.streak) - 1) % 7, streak: d.streak, claimedToday: true };
+      const cont = d.lastClaim === yStr;
+      const nextStreak = cont ? d.streak + 1 : 1;
+      return { canClaim: true, dayIdx: (nextStreak - 1) % 7, streak: nextStreak, claimedToday: false };
+    }
+    const maxDoneLevel = () => { let m = 0; for (const k of Object.keys(G.doneLevels)) m = Math.max(m, +k || 0); return m; };
+    const bossDoneCount = () => Object.keys(G.bossClaimed).length;
+    const secretCount = () => Object.keys(G.secretClaimed).length;
+    const totalStarsNow = () => { let t = 0; for (const k of Object.keys(G.stars)) t += G.stars[k] || 0; return t; };
+    const ACHIEVEMENTS = [
+      { id: "first",   ico: "🎯", name: "Pehla Kadam",        desc: "Pehla level complete karo",            prog: () => [Object.keys(G.doneLevels).length, 1] },
+      { id: "l10",     ico: "🗺️", name: "10 Level Paar",       desc: "Level 10 tak pahuncho",                prog: () => [maxDoneLevel(), 10] },
+      { id: "l50",     ico: "🚩", name: "50 Level Paar",       desc: "Level 50 tak pahuncho",                prog: () => [maxDoneLevel(), 50] },
+      { id: "l100",    ico: "💯", name: "100 Level Paar",      desc: "Level 100 tak pahuncho",               prog: () => [maxDoneLevel(), 100] },
+      { id: "l250",    ico: "🏔️", name: "250 Level Paar",      desc: "Level 250 tak pahuncho",               prog: () => [maxDoneLevel(), 250] },
+      { id: "l500",    ico: "🌊", name: "500 Level Paar",      desc: "Level 500 tak pahuncho",               prog: () => [maxDoneLevel(), 500] },
+      { id: "l1000",   ico: "👑", name: "Hazaar Ka Raja",      desc: "Level 1000 complete karo",             prog: () => [maxDoneLevel(), 1000] },
+      { id: "boss1",   ico: "💀", name: "Pehla Boss Gira",     desc: "Pehla boss (mini ya bada) harao",      prog: () => [bossDoneCount(), 1] },
+      { id: "boss5",   ico: "⚔️", name: "5 Boss Hunter",       desc: "5 alag boss harao",                    prog: () => [bossDoneCount(), 5] },
+      { id: "boss20",  ico: "🏆", name: "Saare Boss Hunter",   desc: "Saare 20 boss harao",                  prog: () => [bossDoneCount(), 20] },
+      { id: "gem25",   ico: "💎", name: "25 Gem Jama",         desc: "Kul 25 gems uthao",                    prog: () => [G.stats.gems, 25] },
+      { id: "gem100",  ico: "💠", name: "100 Gem Jama",        desc: "Kul 100 gems uthao",                   prog: () => [G.stats.gems, 100] },
+      { id: "gem500",  ico: "🔷", name: "500 Gem Jama",        desc: "Kul 500 gems uthao",                   prog: () => [G.stats.gems, 500] },
+      { id: "ghost1",  ico: "👻", name: "Pehla Ghost",         desc: "1 Ghost Mission bina alert hue jeeto", prog: () => [G.stats.ghosts, 1] },
+      { id: "ghost5",  ico: "🌫️", name: "5 Baar Ghost",        desc: "5 Ghost Mission jeeto",                prog: () => [G.stats.ghosts, 5] },
+      { id: "sec1",    ico: "🗝️", name: "Pehla Khazana",       desc: "Pehla secret khazana dhundho",         prog: () => [secretCount(), 1] },
+      { id: "sec5",    ico: "🧰", name: "5 Khazana Khoji",     desc: "5 secret khazane dhundho",             prog: () => [secretCount(), 5] },
+      { id: "sec20",   ico: "🏴‍☠️", name: "20 Khazana Khoji",   desc: "20 secret khazane dhundho",            prog: () => [secretCount(), 20] },
+      { id: "coin1k",  ico: "🪙", name: "1000 Coin Kamai",     desc: "Kul 1,000 coins kamao",                prog: () => [G.coinsEarned, 1000] },
+      { id: "coin10k", ico: "💰", name: "10,000 Coin Kamai",   desc: "Kul 10,000 coins kamao",               prog: () => [G.coinsEarned, 10000] },
+      { id: "coin50k", ico: "🏦", name: "50,000 Coin Kamai",   desc: "Kul 50,000 coins kamao",               prog: () => [G.coinsEarned, 50000] },
+      { id: "kill100", ico: "🥷", name: "100 Stealth Kill",    desc: "Kul 100 guards ko chhup ke khatm karo", prog: () => [G.stats.kills, 100] },
+      { id: "kill1k",  ico: "⚡", name: "1000 Stealth Kill",   desc: "Kul 1,000 stealth kill karo",          prog: () => [G.stats.kills, 1000] },
+      { id: "daily3",  ico: "📅", name: "3 Din Streak",        desc: "3 din lagatar daily reward lo",        prog: () => [G.daily.bestStreak, 3] },
+      { id: "daily7",  ico: "🔥", name: "7 Din Streak",        desc: "Poora 7 din streak pura karo",         prog: () => [G.daily.bestStreak, 7] }
+    ];
+    let achToastTimer = null;
+    function showAchToast(text) {
+      const el = document.getElementById("achToast");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add("show");
+      if (achToastTimer) clearTimeout(achToastTimer);
+      achToastTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+    function checkAchievements() {
+      let changed = false;
+      for (const a of ACHIEVEMENTS) {
+        if (G.achUnlocked[a.id]) continue;
+        const pr = a.prog();
+        if (pr[0] >= pr[1]) {
+          G.achUnlocked[a.id] = todayStr();
+          changed = true;
+          showAchToast("🏆 Naya Achievement: " + a.name + "!");
+          if (typeof showBubble === "function") showBubble("🏆 Badge mila: " + a.name + "!");
+          setTimeout(() => { try { AudioSys.playTrigger("achievement", "Achievement unlock — " + a.name); } catch (e) {} }, 350);
+        }
+      }
+      if (changed) { saveGame(); updateRewardBar(); }
+      return changed;
+    }
+    function claimDaily() {
+      const st = dailyState();
+      if (!st.canClaim) return false;
+      const reward = DAILY_REWARDS[st.dayIdx];
+      G.daily.lastClaim = todayStr();
+      G.daily.streak = st.streak;
+      G.daily.bestStreak = Math.max(G.daily.bestStreak, st.streak);
+      G.daily.totalClaimed++;
+      G.coins += reward; G.coinsEarned += reward;
+      while (G.outfit + 1 < OUTFITS.length && G.coinsEarned >= OUTFITS[G.outfit + 1].at) {
+        G.outfit++;
+        if (typeof refreshPortraits === "function") refreshPortraits();
+        showBubble("🎉 Daily coins se nayi dress unlock: " + OUTFITS[G.outfit].name + "!");
+      }
+      saveGame(); updateHUD(); updateRewardBar();
+      showAchToast("🎁 Daily Reward mila: +" + reward + " coins! Streak: " + st.streak + " din");
+      checkAchievements();
+      return reward;
+    }
+    function updateRewardBar() {
+      const dot = document.getElementById("dailyDot");
+      const dsub = document.getElementById("dailySub");
+      const asub = document.getElementById("achSub");
+      const bsub = document.getElementById("bossSub");
+      const st = dailyState();
+      if (dot) dot.hidden = !st.canClaim;
+      if (dsub) dsub.textContent = st.canClaim ? ("Aaj: +" + DAILY_REWARDS[st.dayIdx] + " coins ready!") : ("Ho gaya ✓ Streak: " + G.daily.streak + " din");
+      if (asub) asub.textContent = "Badge: " + Object.keys(G.achUnlocked).length + " / " + ACHIEVEMENTS.length + " mile";
+      if (bsub) bsub.textContent = "Mile: " + bossDoneCount() + " / 20 boss";
+      const chip = document.getElementById("bandChip");
+      if (chip && G.bandInfo) chip.innerHTML = "🎲 <b>Level " + G.bandInfo.range + " Twist — " + G.bandInfo.name + ":</b> " + G.bandInfo.desc;
+    }
+    /* Har 100 level band ka twist — 1000 level boring na lage.
+       flags: speed (guard tez), shield (ek aur shield guard),
+       fast (ek aur tez guard), dark (har maidan andhera + switch),
+       laser (har maidan laser), vision (ek guard door tak dekhe). */
+    const BAND_TWISTS = [
+      { range: "1–100",    name: "Shuruaat Yug",    desc: "Seekhne wala hissa — tez, shield, chaabi, laser aur andhera zone ke hisaab se aate hain.", flags: {} },
+      { range: "101–200",  name: "Tez Sheher",      desc: "Saare guard 10% tez bhagte hain — chhupna aur timing aur zaroori hai.", flags: { speed: 1.10 } },
+      { range: "201–300",  name: "Shield Yug",      desc: "Ek aur guard ko shield milti hai — use bhi 2 vaar lagte hain.", flags: { shield: true } },
+      { range: "301–400",  name: "Andhera Yug",     desc: "Har maidan me andhera — peela Light Switch dhundh ke 10 second roshni karo.", flags: { dark: true } },
+      { range: "401–500",  name: "Laser Yug",       desc: "Har maidan me laser gate hai — ON/OFF timing dekh ke paar karo.", flags: { laser: true } },
+      { range: "501–600",  name: "Safar Tez",       desc: "Ek aur tez guard patrol karta hai aur saare guard halke tez hain.", flags: { fast: true, speed: 1.05 } },
+      { range: "601–700",  name: "Door Drishti Yug", desc: "Ek guard 🦅 door tak dekhta hai — uski roshni se khaas bacho.", flags: { vision: true } },
+      { range: "701–800",  name: "Toofan Yug",      desc: "Guard tez bhi hain aur ek aur shield guard bhi hai — dohra khatra.", flags: { speed: 1.10, shield: true } },
+      { range: "801–900",  name: "Barf Andhera",    desc: "Andhera + laser har maidan me — switch aur timing dono chahiye.", flags: { dark: true, laser: true } },
+      { range: "901–1000", name: "Maha Kaal Yug",   desc: "Saare twist ek saath — tez, shield, ek aur tez guard, andhera, laser aur door drishti!", flags: { speed: 1.12, shield: true, fast: true, dark: true, laser: true, vision: true } }
+    ];
+    const bandForLevel = n => Math.min(9, Math.max(0, Math.floor((n - 1) / 100)));
+    /* Secret khazana — har 4th level (6, 10, 14, ...) par, boss
+       level par nahi. Jagah: player se door (>= 7 tile) koi khula
+       reachable tile jo gem/guard/boss se khaali ho — generator ki
+       connectivity guarantee se wahan pahunchna hamesha mumkin hai,
+       isliye har level solvable rehta hai. Ek level ka khazana
+       sirf ek baar milta hai (secretClaimed save rehta hai). */
+    function pickSecretTile(L, n) {
+      if (n < 6 || n % 4 !== 2 || n % 50 === 0) return null;
+      if (G.secretClaimed[n]) return null;
+      const used = new Set();
+      used.add(L.player[1] * COLS + L.player[0]);
+      for (const gm of L.gems) used.add(gm[1] * COLS + gm[0]);
+      for (const gd of L.guards) { used.add(gd.spawn[1] * COLS + gd.spawn[0]); for (const w of gd.waypoints) used.add(w[1] * COLS + w[0]); }
+      if (L.boss) used.add(L.boss[1] * COLS + L.boss[0]);
+      const cand = [];
+      for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) {
+        if (grid[y][x] || used.has(y * COLS + x)) continue;
+        if (Math.hypot(x - L.player[0], y - L.player[1]) < 7) continue;
+        cand.push([x, y]);
+      }
+      if (!cand.length) return null;
+      const rnd = mulberry32(n * 104729 + 31);
+      const c = cand[Math.floor(rnd() * cand.length)];
+      return { tx: c[0], ty: c[1], x: tileC(c[0]), y: tileC(c[1]), coins: 70 + bandForLevel(n) * 15, found: false, ph: Math.random() * 6 };
+    }
+    function checkSecret() {
+      const sc = G.secret, p = G.player;
+      if (!sc || sc.found || !p) return;
+      if (Math.hypot(sc.x - p.x, sc.y - p.y) < TILE * 0.55) {
+        sc.found = true;
+        const n = G.levelIdx + 1;
+        G.secretClaimed[n] = true;
+        G.coins += sc.coins; G.coinsEarned += sc.coins;
+        G.secretMsg = "🗝️ Secret khazana mila: +" + sc.coins + " coins!";
+        showBubble("🗝️ SECRET KHAZANA mila! +" + sc.coins + " coins!");
+        showAchToast("🗝️ Secret Khazana! +" + sc.coins + " coins");
+        try { AudioSys.playTrigger("achievement", "Secret khazana mila"); } catch (e) {}
+        saveGame(); updateHUD();
+        checkAchievements();
+      }
+    }
 
     /* ---------------- Characters & voice settings ----------------
        7 characters. Har ek ki voice Admin panel se badal sakte ho:
@@ -1723,6 +2022,9 @@
         localStorage.setItem(SAVE_KEY, JSON.stringify({
           unlocked: G.unlocked, stars: G.stars, unlockAll: G.unlockAll,
           coins: G.coins, coinsEarned: G.coinsEarned, outfit: G.outfit,
+          daily: G.daily, achUnlocked: G.achUnlocked, stats: G.stats,
+          doneLevels: G.doneLevels, secretClaimed: G.secretClaimed,
+          bossClaimed: G.bossClaimed, runs: G.runs,
           audio: { on: AudioSys.on, voiceOn: AudioSys.voiceOn, volume: AudioSys.volume, mutedCats: AudioSys.mutedCats },
           voices: VOICE_SETTINGS, settings: SETTINGS
         }));
@@ -1739,6 +2041,24 @@
         if (typeof s.coinsEarned === "number") G.coinsEarned = Math.max(0, Math.floor(s.coinsEarned));
         if (typeof s.outfit === "number") G.outfit = Math.max(0, Math.min(OUTFITS.length - 1, Math.floor(s.outfit)));
         while (G.outfit > 0 && G.coinsEarned < OUTFITS[G.outfit].at) G.outfit--;
+        if (s.daily && typeof s.daily === "object") {
+          G.daily = {
+            lastClaim: typeof s.daily.lastClaim === "string" ? s.daily.lastClaim : "",
+            streak: Math.max(0, Math.floor(+s.daily.streak || 0)),
+            bestStreak: Math.max(0, Math.floor(+s.daily.bestStreak || 0)),
+            totalClaimed: Math.max(0, Math.floor(+s.daily.totalClaimed || 0))
+          };
+        }
+        if (s.achUnlocked && typeof s.achUnlocked === "object") G.achUnlocked = s.achUnlocked;
+        if (s.stats && typeof s.stats === "object") G.stats = {
+          kills: Math.max(0, Math.floor(+s.stats.kills || 0)),
+          gems: Math.max(0, Math.floor(+s.stats.gems || 0)),
+          ghosts: Math.max(0, Math.floor(+s.stats.ghosts || 0))
+        };
+        if (s.doneLevels && typeof s.doneLevels === "object") G.doneLevels = s.doneLevels;
+        if (s.secretClaimed && typeof s.secretClaimed === "object") G.secretClaimed = s.secretClaimed;
+        if (s.bossClaimed && typeof s.bossClaimed === "object") G.bossClaimed = s.bossClaimed;
+        if (Array.isArray(s.runs)) G.runs = s.runs.filter(r => r && typeof r === "object").slice(0, 10);
         if (s.audio) {
           AudioSys.on = s.audio.on !== false;
           AudioSys.voiceOn = s.audio.voiceOn !== false;
@@ -1809,6 +2129,8 @@
       G.levelIdx = idx; G.time = 0; G.kills = 0; G.gemsGot = 0; G.maxAlertSeen = 0; G.winTimer = -1; G.wasHidden = false;
       G.player = { x: tileC(L.player[0]), y: tileC(L.player[1]), r: 15, speed: 158, path: [], hunt: null, face: -Math.PI / 2, moving: false };
       G.gems = L.gems.map(g => ({ x: tileC(g[0]), y: tileC(g[1]), got: false, ph: Math.random() * 6 }));
+      G.secret = pickSecretTile(L, idx + 1);
+      G.bossRewardMsg = ""; G.secretMsg = "";
       let guardDefs = L.guards;
       if (SETTINGS.levelDiff === "asaan") guardDefs = L.guards.slice(0, Math.max(2, L.guards.length - 1));
       else if (SETTINGS.levelDiff === "kathin" && L.guards.length < 8) { const ex = makeExtraGuardDef(L, L.guards); if (ex) guardDefs = L.guards.concat([ex]); }
@@ -1930,10 +2252,52 @@
         const ng2 = traitPool.find(g => !g.trait);
         if (ng2) { ng2.trait = "nervous"; ng2.reactMul = 1.55; ng2.name = ng2.name + " 😬"; }
       }
+      /* ---- 100-Level Band Twist — har band me naya khel ---- */
+      const bandIdx = bandForLevel(nLvl);
+      const bandInfo = BAND_TWISTS[bandIdx];
+      G.band = bandIdx; G.bandInfo = bandInfo; G.bandDark = false;
+      const bf = bandInfo.flags || {};
+      if (bf.speed) for (const g of G.guards) g.speed = Math.round(g.speed * bf.speed);
+      if (bf.shield) {
+        const sg2 = plainGuards.find(g => !g.shield && !g.fast);
+        if (sg2) { sg2.shield = true; sg2.hp = 2; sg2.name = sg2.name + " 🛡️"; }
+      }
+      if (bf.fast) {
+        const fg2 = plainGuards.find(g => !g.fast && !g.shield);
+        if (fg2) { fg2.fast = true; fg2.speed = Math.max(fg2.speed, 108); fg2.name = fg2.name + " ⚡Tez"; }
+      }
+      if (bf.vision) {
+        const vg = plainGuards.find(g => !g.trait);
+        if (vg) { vg.trait = "eagle"; vg.visionMul = 1.32; vg.name = vg.name + " 🦅"; }
+      }
+      if (bf.laser && !G.laser) {
+        let bestRow2 = 4, bestFree2 = -1;
+        for (let y = 3; y <= 6; y++) {
+          let free2 = 0;
+          for (let x = 1; x < COLS - 1; x++) if (!isWall(x, y)) free2++;
+          if (free2 > bestFree2) { bestFree2 = free2; bestRow2 = y; }
+        }
+        G.laser = { ty: bestRow2, y: tileC(bestRow2) };
+      }
+      if (bf.dark) {
+        G.bandDark = true;
+        if (!G.switchTile) {
+          let far2 = null, farD2 = -1;
+          for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) {
+            if (isWall(x, y)) continue;
+            const d2 = Math.hypot(x - L.player[0], y - L.player[1]);
+            if (d2 > farD2) { farD2 = d2; far2 = [x, y]; }
+          }
+          if (far2) G.switchTile = { tx: far2[0], ty: far2[1], x: tileC(far2[0]), y: tileC(far2[1]) };
+        }
+      }
+      updateRewardBar();
       /* ---- Mission — har level ka kaam alag ---- */
       const msn = missionFor(nLvl);
       G.mission = msn.type; G.gemMissionTold = false;
-      document.getElementById("missionText").textContent = "📍 " + zone.name + " — " + zone.sub + ". " + L.brief + " " + twistTextFor(zone) + " " + msn.label;
+      document.getElementById("missionText").textContent = "📍 " + zone.name + " — " + zone.sub + ". " + L.brief + " " + twistTextFor(zone) + " " + msn.label +
+        " 🎲 Band Twist (Level " + bandInfo.range + " — " + bandInfo.name + "): " + bandInfo.desc +
+        (G.secret ? " 🗝️ Is level me kahin ek SECRET khazana chhupa hai — kone-kone dhundho!" : "");
       document.getElementById("btnPlay").textContent = "▶  " + L.name.split("—")[0].trim() + " Khelo";
       updateHUD();
     }
@@ -2287,7 +2651,7 @@
         updateHUD();
         return;
       }
-      g.dead = true; g.deadT = 0; G.kills++;
+      g.dead = true; g.deadT = 0; G.kills++; G.stats.kills++;
       if (G.player.hunt === g) G.player.hunt = null;
       // Chaabi wale guard ke marne par chaabi neeche gir jaati hai
       if (g.hasKey && G.door && !G.door.open) {
@@ -2316,7 +2680,25 @@
       if (G.player.hunt === g) G.player.hunt = null;
       if (g.hp <= 0) {
         playBossLine("defeat", "Boss haar gaya");
-        g.dead = true; g.deadT = 0; G.kills++;
+        g.dead = true; g.deadT = 0; G.kills++; G.stats.kills++;
+        /* ---- Boss Special Reward — har boss level par SIRF ek
+           baar. Dobara harane par special reward nahi milta
+           (bossClaimed save rehta hai), aam jeet coins alag hain. */
+        const bln = G.levelIdx + 1;
+        const bKind = bln % 100 === 0 ? "big" : "mini";
+        if (!G.bossClaimed[bln]) {
+          G.bossClaimed[bln] = bKind;
+          const brw = bKind === "big" ? 400 : 150;
+          G.coins += brw; G.coinsEarned += brw;
+          G.bossRewardMsg = bKind === "big"
+            ? "👑 BADA BOSS SPECIAL REWARD: +" + brw + " coins + Boss Badge! (Ye reward is boss ke liye ek hi baar tha)"
+            : "👑 MINI-BOSS SPECIAL REWARD: +" + brw + " coins + Boss Badge! (Ye reward is boss ke liye ek hi baar tha)";
+          showAchToast(G.bossRewardMsg);
+          saveGame();
+          checkAchievements();
+        } else {
+          G.bossRewardMsg = "👑 Boss ka special reward pehle mil chuka hai — is baar sirf aam jeet coins milenge.";
+        }
         showBubble("Boss Kaal Bhai gir gaya!");
         if (!G.guards.every(x => x.dead)) bodyAlert(g);
       } else {
@@ -2420,7 +2802,7 @@
       const p = G.player;
       for (const gm of G.gems) {
         if (!gm.got && Math.hypot(gm.x - p.x, gm.y - p.y) < TILE * 0.55) {
-          gm.got = true; G.gemsGot++;
+          gm.got = true; G.gemsGot++; G.stats.gems++;
           AudioSys.playClip(CLIPS.find(c => c.id === "uti2"), "Gem mila");
           showBubble("Gem mila! Kya baat hai!");
           updateHUD();
@@ -2507,6 +2889,17 @@
       const csWin = (typeof pickCustom === "function") ? pickCustom("win", "hero") : null;
       if (csWin) setTimeout(() => playCustomSound(csWin), 500);
       if (G.gemsGot === L.gems.length) setTimeout(() => AudioSys.playTrigger("achievement", "All gems achievement"), 900);
+      /* ---- v14 stats: distinct level, ghost, best runs, badge ---- */
+      G.doneLevels[ln] = true;
+      if (G.mission === "ghost") G.stats.ghosts++;
+      const runScore = stars * 1000 + G.gemsGot * 100 + Math.max(0, L.par - Math.floor(G.time)) * 5 + ln * 10;
+      G.runs.push({ level: ln, stars: stars, time: Math.floor(G.time), gems: G.gemsGot, score: runScore, date: todayStr() });
+      G.runs.sort((a, b) => b.score - a.score);
+      G.runs = G.runs.slice(0, 10);
+      const wex = document.getElementById("winExtra");
+      if (wex) wex.textContent = [G.bossRewardMsg, G.secretMsg].filter(Boolean).join(" ");
+      updateRewardBar();
+      checkAchievements();
       if (G.levelIdx + 1 < LEVELS.length && G.levelIdx + 2 > G.unlocked) {
         G.unlocked = G.levelIdx + 2;
         setTimeout(() => AudioSys.playTrigger("unlock", "Naya level unlock"), 1800);
@@ -3018,6 +3411,30 @@
         ctx2.fillStyle = "#a7fff2"; ctx2.fillRect(-s / 3.2, -s / 3.2, s * 0.62, s * 0.62);
         ctx2.restore();
       }
+      // secret khazana — door se halka nishan, paas jaane par chamakta chest
+      if (G.secret && !G.secret.found) {
+        const sc = G.secret;
+        const pdist = p ? Math.hypot(sc.x - p.x, sc.y - p.y) : 999;
+        const near = pdist < TILE * 3;
+        ctx2.save();
+        ctx2.globalAlpha = near ? 0.95 : 0.38;
+        ctx2.fillStyle = "rgba(245,163,1,.16)";
+        ctx2.fillRect(sc.tx * TILE + 2, sc.ty * TILE + 2, TILE - 4, TILE - 4);
+        ctx2.strokeStyle = "#f5a301"; ctx2.lineWidth = 2;
+        ctx2.strokeRect(sc.tx * TILE + 3, sc.ty * TILE + 3, TILE - 6, TILE - 6);
+        const bob2 = Math.sin(G.time * 3 + sc.ph) * 2;
+        ctx2.translate(sc.x, sc.y + bob2);
+        ctx2.fillStyle = "#8a5a18"; rr(ctx2, -13, -6, 26, 15, 3); ctx2.fill();
+        ctx2.fillStyle = "#b97e26"; rr(ctx2, -13, -12, 26, 8, 3); ctx2.fill();
+        ctx2.fillStyle = "#ffd166"; ctx2.fillRect(-2.5, -12, 5, 21);
+        ctx2.beginPath(); ctx2.arc(0, -2, 3.2, 0, Math.PI * 2); ctx2.fill();
+        if (near) {
+          ctx2.fillStyle = "#fff3c4";
+          ctx2.font = "900 11px Archivo, sans-serif"; ctx2.textAlign = "center";
+          ctx2.fillText("SECRET!", 0, -20);
+        }
+        ctx2.restore();
+      }
       // walls — zone ke rang; grid 2 = band darwaza (chaabi se khulta hai)
       for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
         if (!grid[y]) continue;
@@ -3141,7 +3558,7 @@
       }
       // andhera (Train Yard / Boss Ka Adda) — light switch ON ho to
       // andhera hat jaata hai; warna sirf aas-paas halki roshni
-      if (zone.dark && !(G.lightsOn > 0)) {
+      if ((zone.dark || G.bandDark) && !(G.lightsOn > 0)) {
         ctx2.fillStyle = "rgba(2,5,10,.58)";
         ctx2.fillRect(0, 0, cv.width, cv.height);
         ctx2.save();
@@ -3184,6 +3601,7 @@
         if (G.state === "play") hazardsStep(dt);
         if (G.state === "play") hideStep();
         if (G.state === "play") checkGems();
+        if (G.state === "play") checkSecret();
         if (G.winTimer > 0) { G.winTimer -= dt; if (G.winTimer <= 0) { G.winTimer = -1; winLevel(); } }
         document.getElementById("hudTime").textContent = fmtTime(G.time);
       }
@@ -3235,7 +3653,7 @@
       } catch (e) {}
       return false;
     }
-    const OVERLAYS = ["ovStart", "ovWin", "ovCaught", "ovPause", "ovLevels", "ovAdmin"];
+    const OVERLAYS = ["ovStart", "ovWin", "ovCaught", "ovPause", "ovLevels", "ovRewards", "ovAdmin"];
     function showOverlay(id) {
       for (const o of OVERLAYS) document.getElementById(o).classList.toggle("show", o === id);
     }
@@ -3411,6 +3829,10 @@
     document.getElementById("btnResetProgress").addEventListener("click", ev => {
       G.unlocked = 1; G.stars = {}; G.unlockAll = false;
       G.coins = 0; G.coinsEarned = 0; G.outfit = 0;
+      G.daily = { lastClaim: "", streak: 0, bestStreak: 0, totalClaimed: 0 };
+      G.achUnlocked = {}; G.stats = { kills: 0, gems: 0, ghosts: 0 };
+      G.doneLevels = {}; G.secretClaimed = {}; G.bossClaimed = {}; G.runs = [];
+      if (typeof updateRewardBar === "function") updateRewardBar();
       document.getElementById("admUnlockAll").checked = false;
       saveGame();
       if (typeof refreshPortraits === "function") refreshPortraits();
@@ -4328,6 +4750,157 @@
       }
     });
 
+
+    /* ============================================================
+       v14 — Rewards Panel: Daily / Achievements / Local Leaderboard
+       / Boss Rewards. Sab data isi device ke save se aata hai.
+       ============================================================ */
+    let currentRTab = "daily";
+    function switchRTab(name) {
+      currentRTab = name;
+      document.querySelectorAll(".rw-tabs .btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-rtab") === name));
+      document.querySelectorAll(".rw-sec").forEach(sec => sec.classList.toggle("active", sec.id === "rtab-" + name));
+    }
+    document.querySelectorAll(".rw-tabs .btn").forEach(b => b.addEventListener("click", () => { switchRTab(b.getAttribute("data-rtab")); renderRewards(); }));
+    function renderRewards() {
+      /* ---- Daily ---- */
+      const st = dailyState();
+      const t = todayStr();
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const cont = G.daily.lastClaim === dstrOf(y);
+      const doneCount = G.daily.lastClaim === t ? G.daily.streak : (cont ? G.daily.streak : 0);
+      const doneCyc = doneCount === 0 ? 0 : ((doneCount - 1) % 7) + 1;
+      const todayIdx = st.canClaim ? (doneCount % 7) : -1;
+      const grid = document.getElementById("dailyGrid");
+      if (grid) {
+        grid.innerHTML = "";
+        DAILY_REWARDS.forEach((rw, i) => {
+          const cell = document.createElement("div");
+          cell.className = "day-cell" + (i < doneCyc && !(st.canClaim && i === todayIdx) ? " done" : "") + (i === todayIdx ? " today" : "");
+          cell.innerHTML = "Day " + (i + 1) + "<b>+" + rw + " 🪙</b>" + (i < doneCyc && !(st.canClaim && i === todayIdx) ? "✓ Mila" : (i === todayIdx ? "Aaj!" : ""));
+          grid.appendChild(cell);
+        });
+      }
+      const cbtn = document.getElementById("btnClaimDaily");
+      if (cbtn) {
+        cbtn.disabled = !st.canClaim;
+        cbtn.textContent = st.canClaim ? ("🎁 Aaj Ka Reward Lo: +" + DAILY_REWARDS[st.dayIdx] + " coins") : "✓ Aaj Ka Reward Mil Gaya";
+      }
+      const dmsg = document.getElementById("dailyMsg");
+      if (dmsg) dmsg.textContent = st.canClaim
+        ? "Streak: " + doneCount + " din chal raha hai. Aaj claim kiya to streak " + st.streak + " din ho jayega."
+        : "Aaj ka reward mil gaya ✓ — streak " + G.daily.streak + " din. Kal phir aana, streak aage badhega!";
+      const dinfo = document.getElementById("dailyInfo");
+      if (dinfo) dinfo.textContent = "Har roz pehli baar claim karne par coins milte hain. Ek din me dobara claim nahi hota. Ek din miss ho jaye to streak Day 1 se phir shuru hoti hai. Ab tak kul " + G.daily.totalClaimed + " baar claim kiya, sabse lambi streak " + G.daily.bestStreak + " din.";
+      /* ---- Achievements ---- */
+      const ag = document.getElementById("achGrid");
+      if (ag) {
+        ag.innerHTML = "";
+        for (const a of ACHIEVEMENTS) {
+          const un = !!G.achUnlocked[a.id];
+          const pr = a.prog();
+          const item = document.createElement("div");
+          item.className = "ach-item" + (un ? "" : " locked");
+          item.innerHTML = '<div class="a-ico">' + a.ico + "</div><div><b>" + (un ? "✓ " : "🔒 ") + a.name + "</b><span>" + a.desc + "</span>" +
+            (un ? "<span>Unlock: " + G.achUnlocked[a.id] + "</span>" : '<span class="a-prog">Progress: ' + Math.min(pr[0], pr[1]) + " / " + pr[1] + "</span>") + "</div>";
+          ag.appendChild(item);
+        }
+      }
+      const ainfo = document.getElementById("achInfo");
+      if (ainfo) ainfo.textContent = "Level, boss, gem, ghost mission, secret khazana aur coins ke kaam par badge milte hain. Naya badge milte hi screen par saaf dikhega aur yahan hamesha save rahega. Mile hue badge: " + Object.keys(G.achUnlocked).length + " / " + ACHIEVEMENTS.length + ".";
+      /* ---- Leaderboard (sirf isi phone ka) ---- */
+      const bl = document.getElementById("boardList");
+      if (bl) {
+        const score = totalStarsNow() * 100 + G.coinsEarned + maxDoneLevel() * 50 + bossDoneCount() * 200 + secretCount() * 150;
+        const rows = [
+          ["🏆 Tumhara Best Score (isi phone)", score],
+          ["🗺️ Sabse Uncha Level Complete", maxDoneLevel() + " / 1000"],
+          ["⭐ Total Stars", totalStarsNow() + " / 3000"],
+          ["🪙 Kul Coins Kamaye", G.coinsEarned],
+          ["🎯 Levels Complete (alag-alag)", Object.keys(G.doneLevels).length],
+          ["🥷 Kul Stealth Kill", G.stats.kills],
+          ["💎 Kul Gems Uthaye", G.stats.gems],
+          ["👻 Ghost Mission Jeete", G.stats.ghosts],
+          ["👑 Boss Haraye (special reward wale)", bossDoneCount() + " / 20"],
+          ["🗝️ Secret Khazane Dhundhe", secretCount()],
+          ["🔥 Sabse Lambi Daily Streak", G.daily.bestStreak + " din"]
+        ];
+        bl.innerHTML = "";
+        rows.forEach((r, i) => {
+          const row = document.createElement("div");
+          row.className = "board-row" + (i === 0 ? " top" : "");
+          row.innerHTML = "<span>" + r[0] + "</span><b>" + r[1] + "</b>";
+          bl.appendChild(row);
+        });
+      }
+      const rl = document.getElementById("runList");
+      if (rl) {
+        rl.innerHTML = "";
+        if (!G.runs.length) {
+          const row = document.createElement("div");
+          row.className = "board-row";
+          row.innerHTML = "<span>Abhi koi run record nahi hai — pehla level jeeto, record yahan banega.</span>";
+          rl.appendChild(row);
+        }
+        G.runs.slice(0, 5).forEach((r, i) => {
+          const row = document.createElement("div");
+          row.className = "board-row" + (i === 0 ? " top" : "");
+          row.innerHTML = "<span>" + (i + 1) + ". Level " + r.level + " — " + "★".repeat(r.stars) + " • Time " + fmtTime(r.time) + " • Gems " + r.gems + "</span><b>" + r.score + " pts</b>";
+          rl.appendChild(row);
+        });
+      }
+      /* ---- Boss Rewards ---- */
+      const bol = document.getElementById("bossList");
+      if (bol) {
+        bol.innerHTML = "";
+        const claimedLvls = Object.keys(G.bossClaimed).map(Number).sort((a, b) => a - b);
+        const sum = document.createElement("div");
+        sum.className = "board-row top";
+        sum.innerHTML = "<span>👑 Special Reward Mile</span><b>" + claimedLvls.length + " / 20 boss</b>";
+        bol.appendChild(sum);
+        let nextBoss = 0;
+        for (let lv = 50; lv <= 1000; lv += 50) { if (!G.bossClaimed[lv]) { nextBoss = lv; break; } }
+        if (nextBoss) {
+          const nr = document.createElement("div");
+          nr.className = "board-row";
+          nr.innerHTML = "<span>⏭️ Agla Boss: Level " + nextBoss + (nextBoss % 100 === 0 ? " — Bada Boss" : " — Mini-Boss") + "</span><b>+" + (nextBoss % 100 === 0 ? 400 : 150) + " 🪙</b>";
+          bol.appendChild(nr);
+        }
+        for (const lv of claimedLvls) {
+          const kind = G.bossClaimed[lv];
+          const row = document.createElement("div");
+          row.className = "board-row";
+          row.innerHTML = "<span>✓ Level " + lv + " — " + (kind === "big" ? "Bada Boss Kaal Bhai" : "Mini-Boss Chhota Kaal") + "</span><b>+" + (kind === "big" ? 400 : 150) + " 🪙 mila</b>";
+          bol.appendChild(row);
+        }
+        if (!claimedLvls.length) {
+          const row = document.createElement("div");
+          row.className = "board-row";
+          row.innerHTML = "<span>Abhi koi boss reward nahi mila — pehla Mini-Boss Level 50 par hai.</span>";
+          bol.appendChild(row);
+        }
+      }
+      updateRewardBar();
+    }
+    function openRewards(tab) {
+      switchRTab(tab || "daily");
+      renderRewards();
+      openPanel("ovRewards");
+    }
+    document.getElementById("btnDaily").addEventListener("click", () => openRewards("daily"));
+    document.getElementById("btnAch").addEventListener("click", () => openRewards("ach"));
+    document.getElementById("btnBoard").addEventListener("click", () => openRewards("board"));
+    document.getElementById("btnBossR").addEventListener("click", () => openRewards("boss"));
+    document.getElementById("btnRewardsClose").addEventListener("click", closePanel);
+    document.getElementById("btnClaimDaily").addEventListener("click", () => {
+      const r = claimDaily();
+      renderRewards();
+      if (r) {
+        const dmsg = document.getElementById("dailyMsg");
+        if (dmsg) dmsg.textContent = "🎉 +" + r + " coins mil gaye! Streak: " + G.daily.streak + " din. Kal phir aana!";
+      }
+    });
+
     /* ---------------- Dress (outfit) ---------------- */
     function refreshPortraits() {
       for (const pid of ["portraitStart", "portraitHud"]) {
@@ -4366,6 +4939,7 @@
     document.getElementById("voiceSummary").textContent = "Har character ki apni awaaz hai — voice list tumhare device se aati hai.";
     loadLevel(0);
     refreshPortraits();
+    updateRewardBar();
     /* Alag Admin link — file admin.html naam se khuli ho ya URL me
        ?admin ho to seedha PIN setup/unlock screen kholo. Aam game
        link par ye kuch nahi karta: wahan Admin bilkul nahi dikhta. */
