@@ -277,13 +277,163 @@
         .pin-input { max-width: none; }
       }
     </style>
+    <style>
+      /* ============================================================
+         UI REDESIGN v12 — Premium Stealth Look
+         Saaf, bada, samajhne me aasan. Saare purane ID/class waisa
+         hi rakhe hain — ye sirf upar se naya rang-roop hai.
+         ============================================================ */
+      :root {
+        --bg: #e7ebf1;
+        --bg-grad: radial-gradient(1100px 480px at 85% -80px, rgba(245,163,1,.16), transparent 60%), radial-gradient(900px 500px at -120px 220px, rgba(14,122,104,.10), transparent 60%), #e7ebf1;
+        --panel: #ffffff;
+        --panel-2: #eef1f6;
+        --ink: #131a26;
+        --ink-soft: #5b6a7d;
+        --line: #d3dae4;
+        --accent: #e8930c;
+        --accent-2: #f5a301;
+        --accent-ink: #1d1200;
+        --teal: #0e7a68;
+        --chip: #eef1f6;
+        --bar: #0b1220;
+        --bar-2: #131e33;
+        --bar-line: #263650;
+        --bar-ink: #eef3fa;
+        --bar-soft: #93a5bd;
+        --shadow: 0 14px 34px rgba(15, 26, 46, .13);
+        --shadow-lg: 0 24px 54px rgba(8, 13, 24, .28);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06090f;
+          --bg-grad: radial-gradient(1100px 480px at 85% -80px, rgba(245,163,1,.13), transparent 60%), radial-gradient(900px 500px at -120px 220px, rgba(47,230,200,.07), transparent 60%), #06090f;
+          --panel: #101827;
+          --panel-2: #182335;
+          --ink: #eef3fa;
+          --ink-soft: #93a5bd;
+          --line: #263650;
+          --accent: #f5a301;
+          --accent-2: #ffb62e;
+          --chip: #182335;
+          --shadow: 0 14px 34px rgba(0,0,0,.5);
+          --shadow-lg: 0 24px 54px rgba(0,0,0,.6);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      body { background: var(--bg-grad); background-color: var(--bg); }
+      ::selection { background: var(--accent); color: var(--accent-ink); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+      .wrap { max-width: 1220px; padding: 20px 16px calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+
+      /* ---------- Header ---------- */
+      .title-row { align-items: center; gap: 14px; margin: 2px 0 4px; }
+      .title-row h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.02; letter-spacing: .8px; }
+      .title-row h1 span { background: linear-gradient(92deg, var(--accent-2), #ff7a1a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .live-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--bar); color: var(--bar-ink); border: 1px solid var(--bar-line); border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+      .live-badge i { width: 8px; height: 8px; border-radius: 50%; background: #2fe6c8; box-shadow: 0 0 0 4px rgba(47,230,200,.18); flex: none; }
+      .tagline { font-size: clamp(14.5px, 2.2vw, 16.5px); line-height: 1.55; max-width: 68ch; margin-bottom: 12px; }
+      .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+      .meta-pills span { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 14px rgba(15,26,46,.06); }
+      .meta-pills span b { color: var(--accent); }
+
+      /* ---------- Buttons (global polish) ---------- */
+      .btn { border-radius: 12px; padding: 9px 16px; transition: transform .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease; }
+      .btn:hover { border-color: var(--accent); }
+      .btn.primary { background: linear-gradient(180deg, var(--accent-2), var(--accent)); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 20px rgba(245,163,1,.32); }
+      .btn.primary:hover { box-shadow: 0 10px 26px rgba(245,163,1,.42); transform: translateY(-1px); }
+      @media (prefers-reduced-motion: reduce) { .btn, .btn.primary:hover { transition: none; transform: none; } }
+
+      /* ---------- HUD — dark game bar ---------- */
+      .hud { background: linear-gradient(180deg, var(--bar-2), var(--bar)); border: 1px solid var(--bar-line); border-radius: var(--radius); padding: 10px; gap: 8px; box-shadow: var(--shadow-lg); margin-bottom: 14px; position: relative; z-index: 3; }
+      .hud .stat { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 7px 13px; color: var(--bar-ink); font-size: 14.5px; min-width: 0; }
+      .hud .stat small { color: var(--accent-2); font-size: 9.5px; letter-spacing: 1.6px; margin-bottom: 1px; }
+      .hud .stat span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+      .hud-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .hud .btn { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: var(--bar-ink); }
+      .hud .btn:hover { background: rgba(255,255,255,.13); border-color: var(--accent-2); }
+      .hud .btn.on { background: rgba(47,230,200,.14); border-color: #2fe6c8; color: #a9f5e6; outline: none; }
+      @media (max-width: 700px) {
+        .hud { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+        .hud .stat { padding: 7px 10px; }
+        .hud .stat span { max-width: none; font-size: 13.5px; }
+        .hud .spacer { display: none; }
+        .hud-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); }
+        .hud-actions .btn { padding: 9px 4px; font-size: 13px; }
+      }
+
+      /* ---------- Hero strip ---------- */
+      .hero-strip { border-radius: var(--radius); padding: 10px 14px 10px 10px; gap: 14px; margin-bottom: 14px; border-color: var(--line); }
+      .hero-strip canvas { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 0 0 2px var(--accent-2), 0 10px 22px rgba(0,0,0,.25); background: #f5a301; }
+      .hero-strip .who b { font-size: 19px; }
+      .hero-strip .who span { font-size: 13px; }
+      .bubble { background: var(--bar); border-color: var(--bar-line); color: var(--bar-ink); border-radius: 14px; padding: 12px 16px; font-size: 15px; min-height: 52px; }
+      .bubble::before { background: var(--bar); border-left-color: var(--bar-line); border-bottom-color: var(--bar-line); }
+
+      /* ---------- Layout & stage ---------- */
+      .layout { gap: 18px; grid-template-columns: minmax(0,1fr) 348px; }
+      .stage { border-radius: 22px; border: 1px solid #263650; box-shadow: var(--shadow-lg); background: #070b12; }
+      .stage.alert { box-shadow: inset 0 0 0 3px rgba(255,82,66,.9), var(--shadow-lg); }
+      .overlay { background: rgba(5,8,13,.86); backdrop-filter: blur(5px); padding: 22px 18px; gap: 12px; }
+      .overlay h2 { font-size: clamp(27px, 5.4vw, 42px); }
+      .overlay .hero-portrait { border-radius: 24px; box-shadow: 0 0 0 3px var(--accent-2), 0 18px 38px rgba(0,0,0,.5); }
+      .overlay .hero-name { font-size: 23px; }
+      .mission-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); border-radius: 16px; padding: 13px 16px; max-width: 560px; }
+      .overlay p.mission-card, .mission-card p { color: #dbe6f2; max-width: none; text-align: left; font-size: 14.5px; }
+      .howto { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(560px, 100%); text-align: left; }
+      @media (max-width: 520px) { .howto { grid-template-columns: 1fr; } }
+      .how-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.11); border-radius: 14px; padding: 10px 13px; font-size: 13.5px; line-height: 1.5; color: #c6d2de; font-weight: 600; }
+      .how-card b { display: block; color: #fff; font-size: 13px; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 3px; }
+      .overlay .btn { min-height: 46px; padding: 11px 20px; font-size: 15px; border-radius: 13px; }
+      #btnPlay { font-size: 17px; padding: 14px 30px; border-radius: 999px; min-height: 54px; }
+      .lvl-grid .btn { border-radius: 11px; padding: 9px 2px; }
+      .lvl-grid .btn:hover { border-color: var(--accent-2); }
+
+      /* ---------- Guide (purani lambi hint ki jagah) ---------- */
+      .guide { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+      .guide h2 { font-size: 19px; font-weight: 900; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 4px; }
+      .guide h2 span { color: var(--accent); }
+      .guide .g-sub { color: var(--ink-soft); font-size: 13.5px; font-weight: 600; margin: 0 0 12px; line-height: 1.5; }
+      .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 640px) { .guide-grid { grid-template-columns: 1fr; } }
+      .g-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+      .g-card b { display: flex; align-items: center; gap: 8px; font-size: 14.5px; margin-bottom: 5px; }
+      .g-card b .g-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; background: var(--bar); border-radius: 9px; font-size: 15px; }
+      .g-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); font-weight: 600; }
+      .g-card p b { display: inline; font-size: inherit; color: var(--ink); }
+      .zone-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .zone-strip span { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 800; }
+      .zone-strip span.hot { background: var(--bar); color: var(--bar-ink); border-color: var(--bar-line); }
+      .guide .g-foot { margin: 12px 0 0; font-size: 13px; color: var(--ink-soft); font-weight: 600; line-height: 1.55; border-top: 1px dashed var(--line); padding-top: 10px; }
+
+      /* ---------- Side panel ---------- */
+      .panel { border-radius: var(--radius); padding: 18px; gap: 13px; position: sticky; top: 14px; }
+      @media (max-width: 900px) { .panel { position: static; } }
+      .panel h2 { font-size: 21px; }
+      .panel .sub { font-size: 13.5px; line-height: 1.6; }
+      .cat { border: 1px solid var(--line); border-radius: 13px; padding: 9px 10px 9px 14px; transition: border-color .12s ease; }
+      .cat:hover { border-color: var(--accent); }
+      .cat .btn { border-radius: 10px; }
+      .log li { border: 1px solid var(--line); border-radius: 10px; }
+      input[type="range"] { cursor: pointer; }
+      .switch input { cursor: pointer; }
+    </style>
   </head>
   <body>
     <div class="wrap">
       <div class="title-row">
         <h1 id="gameTitle">Shadow <span>Hunter</span></h1>
+        <span class="live-badge"><i></i>500 Level Stealth</span>
       </div>
       <p class="tagline">Chhupa Bhai ke saath top-down stealth — chhup ke peeche se vaar karo, guard ki roshni se bacho, saare target khatm karo.</p>
+      <div class="meta-pills" aria-label="Game ki khaasiyat">
+        <span>🎯 <b>500</b> Level</span>
+        <span>🗺️ <b>50</b> Naye Maidan</span>
+        <span>⚡ Har 10 Level <b>Naya Twist</b></span>
+        <span>👑 Har 50 Mini-Boss · Har 100 <b>Bada Boss</b></span>
+        <span>🪙 Jeet par <b>Coin + Dress Unlock</b></span>
+      </div>
 
       <div class="hud" role="toolbar" aria-label="Game status">
         <div class="stat"><small>Level</small><span id="hudLevel">1</span></div>
@@ -291,12 +441,16 @@
         <div class="stat"><small>Chaabi</small><span id="hudKey">—</span></div>
         <div class="stat"><small>Targets bache</small><span id="hudTargets">3</span></div>
         <div class="stat"><small>Gems</small><span id="hudGems">0 / 3</span></div>
+        <div class="stat"><small>Coins</small><span id="hudCoins">0 🪙</span></div>
         <div class="stat"><small>Time</small><span id="hudTime">0:00</span></div>
         <div class="spacer"></div>
-        <button class="btn" id="btnLevels" type="button">Levels</button>
-        <button class="btn" id="btnPause" type="button">Pause</button>
-        <button class="btn" id="btnRestart" type="button">Restart</button>
-        <button class="btn on" id="btnSound" type="button" aria-pressed="true">Sound: ON</button>
+        <div class="hud-actions">
+          <button class="btn" id="btnLevels" type="button">Levels</button>
+          <button class="btn" id="btnOutfit" type="button">👕 Dress</button>
+          <button class="btn" id="btnPause" type="button">Pause</button>
+          <button class="btn" id="btnRestart" type="button">Restart</button>
+          <button class="btn on" id="btnSound" type="button" aria-pressed="true">Sound: ON</button>
+        </div>
       </div>
 
       <div class="hero-strip">
@@ -315,10 +469,10 @@
               <canvas class="hero-portrait" id="portraitStart" width="200" height="200" aria-hidden="true"></canvas>
               <div class="hero-name">Chhupa Bhai</div>
               <div class="hero-sub">Funny desi undercover agent — badi moonchh, kala chashma, full swag!</div>
-              <p id="missionText">Mission: Teeno guards ko chhup ke khatm karo. Peeli roshni (torch cone) me dikhe to pakde jaoge. Gems bonus hain.</p>
+              <div class="mission-card"><p id="missionText">Mission: Teeno guards ko chhup ke khatm karo. Peeli roshni (torch cone) me dikhe to pakde jaoge. Gems bonus hain.</p></div>
               <div class="howto">
-                <div>Phone: screen par tap karo — hunter wahan chalega. Guard par tap = peeche se vaar.</div>
-                <div>PC: WASD / Arrow keys se chalo, guard ke paas jaake Space se vaar.</div>
+                <div class="how-card"><b>📱 Phone par</b>Screen par tap karo — hunter wahan chalega. Guard par tap = peeche se vaar.</div>
+                <div class="how-card"><b>⌨️ PC par</b>WASD / Arrow keys se chalo, guard ke paas jaake Space se vaar.</div>
               </div>
               <div class="row">
                 <button class="btn primary" id="btnPlay" type="button">▶ &nbsp;Level 1 Khelo</button>
@@ -338,7 +492,7 @@
 
             <div class="overlay" id="ovCaught">
               <h2><span class="red">Pakde Gaye!</span></h2>
-              <p>Guard ne dekh liya aur goli chala di. Peeche se, andhere me raho — roshni wala cone hamesha dekho.</p>
+              <p id="caughtText">Guard ne dekh liya aur goli chala di. Peeche se, andhere me raho — roshni wala cone hamesha dekho.</p>
               <div class="row">
                 <button class="btn primary" id="btnRetry" type="button">Dobara Try Karo</button>
               </div>
@@ -479,7 +633,7 @@
                           <div class="adm-field"><label for="admGuardSpeed">Guard speed</label><input type="range" id="admGuardSpeed" min="60" max="150" value="100" /><b id="admGuardSpeedVal">100%</b></div>
                           <div class="adm-field"><label for="admGuardDiff">Guard difficulty</label><select id="admGuardDiff"><option value="asaan">Asaan — kam vision, dheema alert</option><option value="normal" selected>Normal — abhi wala balance</option><option value="kathin">Kathin — zyada vision, tez chase</option></select></div>
                           <div class="adm-field"><label for="admLevelDiff">Level difficulty</label><select id="admLevelDiff"><option value="asaan">Asaan — 1 guard kam (kam se kam 2)</option><option value="normal" selected>Normal</option><option value="kathin">Kathin — 1 guard zyada (zyada se zyada 8)</option></select></div>
-                          <p class="voice-note">Level difficulty ka naya guard-count level dobara shuru karne par lagega. Level 100 par Boss Kaal Bhai hamesha rahega — wahan guard 3 (Asaan) / 4 (Normal) / 5 (Kathin) honge.</p>
+                          <p class="voice-note">Level difficulty ka naya guard-count level dobara shuru karne par lagega. Boss levels (har 50 par Mini-Boss, har 100 par Bada Boss Kaal Bhai) par boss hamesha rahega — wahan guard 3 (Asaan) / 4 (Normal) / 5 (Kathin) honge.</p>
                         </div>
                       </section>
 
@@ -487,7 +641,7 @@
                         <div class="adm-sec" id="secCustom">
                           <h3>Naya Meme Sound — Mere Sound</h3>
                           <div class="adm-field"><label for="csName">Naam</label><input type="text" id="csName" placeholder="Jaise: Mera funny sound" /></div>
-                          <div class="adm-field"><label for="csChar">Character</label><select id="csChar"><option value="hero">Chhupa Bhai (Hero)</option><option value="ramlal">Guard Ramlal</option><option value="bholu">Guard Bholu</option><option value="taklu">Guard Taklu</option><option value="pintu">Guard Pintu</option><option value="chotu">Guard Chotu</option><option value="boss">Boss Kaal Bhai</option><option value="any">Koi bhi character</option></select><label for="csSit">Situation</label><select id="csSit"><option value="hide">Chhupna</option><option value="run">Bhaagna</option><option value="front">Saamne</option><option value="kill">Maarna</option><option value="win">Jeetna</option><option value="alert">Alert</option></select><label for="csRange">Level</label><select id="csRange"><option value="all">Sab level</option><option value="1-10">Level 1–10</option><option value="11-50">Level 11–50</option><option value="51-100">Level 51–100</option><option value="100">Sirf Level 100</option></select></div>
+                          <div class="adm-field"><label for="csChar">Character</label><select id="csChar"><option value="hero">Chhupa Bhai (Hero)</option><option value="ramlal">Guard Ramlal</option><option value="bholu">Guard Bholu</option><option value="taklu">Guard Taklu</option><option value="pintu">Guard Pintu</option><option value="chotu">Guard Chotu</option><option value="boss">Boss Kaal Bhai</option><option value="any">Koi bhi character</option></select><label for="csSit">Situation</label><select id="csSit"><option value="hide">Chhupna</option><option value="run">Bhaagna</option><option value="front">Saamne</option><option value="kill">Maarna</option><option value="win">Jeetna</option><option value="alert">Alert</option></select><label for="csRange">Level</label><select id="csRange"><option value="all">Sab level</option><option value="1-10">Level 1–10</option><option value="11-50">Level 11–50</option><option value="51-100">Level 51–100</option><option value="100">Sirf Bade Boss Level (100, 200, …)</option></select></div>
                           <div class="adm-field"><label for="csFile">MP3 / WAV file</label><input type="file" id="csFile" accept="audio/*,.mp3,.wav" /></div>
                           <div class="adm-field"><button class="btn primary" id="btnAddCustom" type="button">Sound Add Karo</button><b id="customCount">Mere sound: 0</b></div>
                           <p class="voice-note" id="customNote">Add kiya sound sirf isi device par save hota hai (IndexedDB) — koi file kisi server par upload nahi hoti, aur ye built-in 50 sounds me nahi gina jaata.</p>
@@ -512,7 +666,7 @@
                         </div>
                         <div class="admin-card">
                           <h3>Reset</h3>
-                          <p class="voice-note">Admin Settings Reset se voice, music, speed aur dialogue settings default ho jayengi. Progress Reset se khule level aur stars zero ho jayenge. Badle hue meme aur Mere Sound in dono se nahi hatte — wo unke apne tab me Reset/Delete se hatte hain.</p>
+                          <p class="voice-note">Admin Settings Reset se voice, music, speed aur dialogue settings default ho jayengi. Progress Reset se khule level, stars aur coins zero ho jayenge (dress wapas Classic ho jayegi). Badle hue meme aur Mere Sound in dono se nahi hatte — wo unke apne tab me Reset/Delete se hatte hain.</p>
                           <div class="row" style="justify-content:flex-start">
                             <button class="btn" id="btnResetAdminSettings" type="button">Admin Settings Reset</button>
                             <button class="btn danger" id="btnResetProgress" type="button">Progress Reset</button>
@@ -529,12 +683,37 @@
               </div>
             </div>
           </div>
-          <p class="hint">Tip: Guard ke peeche se aao to wo dekh nahi payega. Deewar ke peeche chhupne se torch ki roshni ruk jaati hai. Savdhaan: jo guard tumhe dekh ke peeche padta hai, wo alert chillata hai — uske 5 tile ke andar wale guard "!" ke saath tumhari aakhri dekhi jagah par dhundhne aa jaate hain. Door wale guard alert nahi hote. <b>Body Alert:</b> ek guard mare to laash ke 5 tile ke andar wale guard "!" ke saath laash ki jagah dhundhne aa jayenge — maar ke turant wahan se hato! Jo guard baad me laash dekh lega, wo bhi alert phaila dega. Chhup ke kuch der na dikho to alert thanda pad jaata hai aur guard apni patrol par laut jaate hain. <b>Har 10 level par naya maidan aur naya twist:</b> Godown → Haveli (camera) → Jungle Camp (tez guard) → Factory (shield guard, 2 vaar) → Barf Wala Adda (chaabi-darwaza) → Kila (laser gate) → Train Yard (andhera + light switch) → Lab (camera+laser) → Purana Kila (tez+shield+darwaza) → Boss Ka Adda (sab mix). Total 100 level hain — level badhne par bodyguard badhte hain (Normal par zyada se zyada 7, Kathin difficulty par 8), aur Level 100 par Boss Kaal Bhai milega. Progress, stars aur awaaz ki settings apne aap save hoti hain.</p>
+          <section class="guide" aria-label="Kaise khelo — guide">
+            <h2>Kaise Khelo — <span>Guide</span></h2>
+            <p class="g-sub">Bas ye 4 baatein yaad rakho, game khud samajh aa jayega.</p>
+            <div class="guide-grid">
+              <div class="g-card">
+                <b><span class="g-ico">👁️</span> Chhup ke Vaar Karo</b>
+                <p>Guard ke <b>peeche se</b> aao — wo dekh nahi payega. Deewar ke peeche chhupne se torch ki peeli roshni ruk jaati hai. Roshni me dikhe to pakde jaoge.</p>
+              </div>
+              <div class="g-card">
+                <b><span class="g-ico">🚨</span> Alert se Bacho</b>
+                <p>Jo guard tumhe dekh le, wo chillata hai — uske <b>5 tile ke andar</b> wale guard <b>“!”</b> ke saath tumhari aakhri dekhi jagah dhundhne aate hain. Door wale alert nahi hote. Kuch der na dikho to alert thanda pad jata hai.</p>
+              </div>
+              <div class="g-card">
+                <b><span class="g-ico">💀</span> Body Alert</b>
+                <p>Ek guard mare to laash ke paas wale guard <b>“!”</b> ke saath laash ki jagah aayenge — <b>maar ke turant wahan se hato!</b> Baad me jo guard laash dekh lega, wo bhi alert phaila dega.</p>
+              </div>
+              <div class="g-card">
+                <b><span class="g-ico">⭐</span> Gems, Stars aur Coins</b>
+                <p>Raste ke <b>gems bonus</b> hain — saare gems aur tez finish par zyada stars milte hain. Har jeet par <b>coins</b> milte hain; coins jama karke Chhupa Bhai ki <b>nayi dress aur topi unlock</b> hoti hai (Dress button se badlo). Mission bhi badalte hain — kabhi saare gems, kabhi bina alert hue (Ghost) jeetna hota hai. Progress aur settings <b>apne aap save</b> hoti hain.</p>
+              </div>
+            </div>
+            <div class="zone-strip" aria-label="500 level ke hisse">
+              <span>1–100 · 10 Maidan</span><span>101–200 · Naya Sheher 📷⚡</span><span>201–300 · Shield · Chaabi · Laser 🛡️🔑</span><span>301–400 · Andhera + Light Switch 💡</span><span>401–500 · Sab Twist Mix</span><span>Har 50 Level · Mini-Boss</span><span class="hot">Har 100 Level · Bada Boss 👑</span>
+            </div>
+            <p class="g-foot">Har 10 level par naya maidan (kul 50) aur naya twist: camera, tez guard, shield guard (2 vaar), chaabi-darwaza, laser gate aur andhere me light switch. Guards ke behaviour bhi alag hain — koi tez, koi door tak dekhta hai (🦅), koi jaldi shak karta hai (😬). Har 50 level par Mini-Boss (2 vaar), har 100 level par Bada Boss Kaal Bhai (3–5 vaar) — 401–500 me sab twist ek saath, sabse kathin.</p>
+          </section>
         </div>
 
         <aside class="panel" aria-label="Meme audio system">
           <h2>Meme Audio <span>System</span></h2>
-          <p class="sub">Sahi time par sahi funny sound — jeet par celebration, pakde jaane par funny reaction, chhup ke maarne par comedy sting. Ek hi sound baar-baar nahi bajta (repeat protection ON). Chhupa Bhai chhupne, bhaagne, saamne aane, kill aur jeet par bolta hai; bodyguard dekhne, peeche padne aur dhoondhne par bolte hain; Boss Kaal Bhai Level 100 par entry, gussa, hit aur haar par bolta hai. Bolne wale character ke upar screen par uska naam aur line dikhti hai. Bhojpuri Lines category me 5 Bhojpuri lines hain — wahi situations par bolti hain, aur guard player ko kho de to taunt wali bhi.</p>
+          <p class="sub">Sahi time par sahi funny sound — jeet par celebration, pakde jaane par funny reaction, kill par comedy sting. Ek hi sound baar-baar nahi bajta. Har character ki apni awaaz aur lines hain — Chhupa Bhai, saare bodyguard aur Boss Kaal Bhai (Level 100). Neeche har category ko <b>Test</b> karke suno, <b>ON/OFF</b> apne hisaab se rakho.</p>
 
           <div class="ctl-row">
             <b id="totalSounds">Total sounds: —</b>
@@ -582,7 +761,7 @@
       { id: "scene",     name: "Situation Lines",        sub: "Level-wise — chhupna, bhagna, saamne, kill" },
       { id: "bhojpuri",  name: "Bhojpuri Lines",         sub: "Bhojpuri style — chhupna, bhagna, saamne, kill, taunt" },
       { id: "guard",     name: "Bodyguard Lines",        sub: "Har bodyguard ki apni lines — dekhna, peecha, dhoondhna" },
-      { id: "boss",      name: "Boss Kaal Bhai Lines",   sub: "Level 100 — entry, gussa, hit, haar" }
+      { id: "boss",      name: "Boss Kaal Bhai Lines",   sub: "Boss levels (har 50/100) — entry, gussa, hit, haar" }
     ];
     const CLIPS = [
       /* Detective style */
@@ -932,8 +1111,60 @@
       { name: "Purana Kila",   sub: "Tez + shield + darwaza ek saath",      floorA: "#2e1f22", floorB: "#261a1d", wall: "#57383d", wallTop: "#755057", accent: "#e08a7a", dark: false, twists: ["fast", "shield", "door"] },
       { name: "Boss Ka Adda",  sub: "Sab twists ek saath — aakhri chunauti", floorA: "#1a1426", floorB: "#150f20", wall: "#443257", wallTop: "#5d4675", accent: "#ff5147", dark: true,  twists: ["camera", "fast", "shield", "laser"] }
     ];
-    const zoneIdxFor = n => Math.min(9, Math.max(0, Math.floor((n - 1) / 10)));
-    const zoneForLevel = n => ZONES[zoneIdxFor(n)];
+    /* Level 101–500 ke 40 aur maidan — 4 bade hisse:
+       101–200 Naya Sheher (camera + tez guard zyada),
+       201–300 Shield / Chaabi-Darwaza / Laser,
+       301–400 Andhera + Light Switch + mushkil map,
+       401–500 Sab twist mix — sabse kathin. */
+    const ZONES_EXTRA = [
+      /* ---- 101–200 : Naya Sheher ---- */
+      { name: "Metro Station", sub: "Sheher ki shuruaat — camera har kone par", floorA: "#1d2733", floorB: "#19222d", wall: "#3a4c63", wallTop: "#526b8a", accent: "#7fd4ff", dark: false, twists: ["camera"] },
+      { name: "Bazaar Gali", sub: "Bheed-bhaad — ek guard bahut tez hai", floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#ffb35c", dark: false, twists: ["fast"] },
+      { name: "Cinema Hall", sub: "Camera + tez guard — dohra khatra", floorA: "#2a1626", floorB: "#231320", wall: "#55294c", wallTop: "#733a64", accent: "#ff7ac0", dark: false, twists: ["camera", "fast"] },
+      { name: "Hotel Royal", sub: "Camera ki nazar aur lambe corridor", floorA: "#262033", floorB: "#201a2b", wall: "#4b3d68", wallTop: "#66538c", accent: "#d9c27a", dark: false, twists: ["camera"] },
+      { name: "Bus Adda", sub: "Tez guardon ka adda — Mini-Boss bhi yahin", floorA: "#1e2a24", floorB: "#19241e", wall: "#3c5748", wallTop: "#527a63", accent: "#9fe08a", dark: false, twists: ["fast", "camera"] },
+      { name: "School Ground", sub: "Camera + tez guard, khula maidan", floorA: "#1c2b1e", floorB: "#172418", wall: "#38543a", wallTop: "#4c734f", accent: "#b7e07a", dark: false, twists: ["camera", "fast"] },
+      { name: "Hospital", sub: "Safed deewarein, camera har ward me", floorA: "#243038", floorB: "#1e2a31", wall: "#43586a", wallTop: "#5e7a94", accent: "#aee6ff", dark: false, twists: ["camera"] },
+      { name: "Parking Lot", sub: "Tez guard gaadiyon ke beech ghumta hai", floorA: "#23262b", floorB: "#1e2024", wall: "#454a54", wallTop: "#606873", accent: "#ffd166", dark: false, twists: ["fast"] },
+      { name: "Mall", sub: "Camera + tez guard — sheher ka sabse busy adda", floorA: "#2b1f2e", floorB: "#241a27", wall: "#553d5e", wallTop: "#73547f", accent: "#e6a8ff", dark: false, twists: ["camera", "fast"] },
+      { name: "Sheher Chowk", sub: "Sheher ka aakhri chowk — Bada Boss intezaar me", floorA: "#1a1426", floorB: "#150f20", wall: "#443257", wallTop: "#5d4675", accent: "#ff8a5c", dark: false, twists: ["camera", "fast"] },
+      /* ---- 201–300 : Shield, Chaabi, Laser ---- */
+      { name: "Bank", sub: "Shield guard tijori ki rakhwali me", floorA: "#22271c", floorB: "#1d2118", wall: "#4a5238", wallTop: "#66704d", accent: "#cfe07a", dark: false, twists: ["shield"] },
+      { name: "Jail", sub: "Chaabi wala guard, band darwaze hi darwaze", floorA: "#26221e", floorB: "#201d1a", wall: "#54483c", wallTop: "#726355", accent: "#e0b48a", dark: false, twists: ["door"] },
+      { name: "Bijli Ghar", sub: "Laser gate har taraf — timing seekho", floorA: "#1d2430", floorB: "#181f29", wall: "#3a465c", wallTop: "#526480", accent: "#ff5c5c", dark: false, twists: ["laser"] },
+      { name: "Anaj Mandi", sub: "Shield guard + chaabi-darwaza ek saath", floorA: "#2a2214", floorB: "#231c11", wall: "#574628", wallTop: "#786237", accent: "#f0c94e", dark: false, twists: ["shield", "door"] },
+      { name: "Purani Haveli 2", sub: "Shield guard aur laser ka jaal", floorA: "#2a2135", floorB: "#241c2e", wall: "#4a3a5e", wallTop: "#63507c", accent: "#c9a86a", dark: false, twists: ["shield", "laser"] },
+      { name: "Tijori Room", sub: "Chaabi-darwaza + laser — Mini-Boss ka kamra", floorA: "#1f2a2a", floorB: "#1a2323", wall: "#3c5450", wallTop: "#54726c", accent: "#7ae0c8", dark: false, twists: ["door", "laser"] },
+      { name: "Workshop", sub: "Shield guard mashino ke beech", floorA: "#26221a", floorB: "#201d16", wall: "#54492f", wallTop: "#72623f", accent: "#e0a83e", dark: false, twists: ["shield", "fast"] },
+      { name: "Bandargah", sub: "Shield guard + chaabi — containeron ka jaal", floorA: "#1e2c33", floorB: "#19262c", wall: "#3d5866", wallTop: "#567687", accent: "#8ad4f0", dark: false, twists: ["shield", "door"] },
+      { name: "Surang", sub: "Laser + chaabi-darwaza — tang rasta", floorA: "#241a20", floorB: "#1e151a", wall: "#4e3642", wallTop: "#6b4c5b", accent: "#f08ab0", dark: false, twists: ["laser", "door"] },
+      { name: "Kila Chowk 2", sub: "Shield + chaabi + laser — Bada Boss ka darbar", floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#e07840", dark: false, twists: ["shield", "door", "laser"] },
+      /* ---- 301–400 : Andhera + Light Switch ---- */
+      { name: "Andheri Surang", sub: "Poora andhera — light switch hi sahara", floorA: "#12161d", floorB: "#0f1319", wall: "#2a3442", wallTop: "#3e4f63", accent: "#ffd166", dark: true, twists: ["lights"] },
+      { name: "Band Godown", sub: "Andhera + camera — dikhe to alert pakka", floorA: "#141a20", floorB: "#11161b", wall: "#2e3a46", wallTop: "#44586c", accent: "#8fd0ff", dark: true, twists: ["lights", "camera"] },
+      { name: "Raat Bazaar", sub: "Andhera aur tez guard — sambhal ke", floorA: "#171310", floorB: "#130f0c", wall: "#3d2f24", wallTop: "#574434", accent: "#ffb35c", dark: true, twists: ["lights", "fast"] },
+      { name: "Purana School", sub: "Andheri classroomein, light switch kone me", floorA: "#131a16", floorB: "#101511", wall: "#2c3d31", wallTop: "#42594a", accent: "#a8e0b0", dark: true, twists: ["lights"] },
+      { name: "Andhera Jungle", sub: "Andhera + tez guard + ghani jhaadiyan", floorA: "#0f1c12", floorB: "#0c1710", wall: "#274430", wallTop: "#396145", accent: "#7fc46a", dark: true, twists: ["lights", "fast"] },
+      { name: "Band Factory", sub: "Andhera + laser — Mini-Boss andhere me chhupa", floorA: "#17140f", floorB: "#131109", wall: "#3d3626", wallTop: "#574d36", accent: "#ff5c5c", dark: true, twists: ["lights", "laser"] },
+      { name: "Neeche Tahkhana", sub: "Andhera + chaabi-darwaza — sabse gehra kamra", floorA: "#121418", floorB: "#0f1114", wall: "#2e3238", wallTop: "#484e57", accent: "#e0b48a", dark: true, twists: ["lights", "door"] },
+      { name: "Raat Train", sub: "Andhera + camera + tez guard — train yard ki raat", floorA: "#10151d", floorB: "#0d1218", wall: "#2a3646", wallTop: "#3f5269", accent: "#ffd166", dark: true, twists: ["lights", "camera", "fast"] },
+      { name: "Andhera Kila", sub: "Andhera + shield + chaabi — kathin kila", floorA: "#1a1216", floorB: "#150e12", wall: "#40262e", wallTop: "#59363f", accent: "#e08a7a", dark: true, twists: ["lights", "shield", "door"] },
+      { name: "Kaala Adda", sub: "Andhera + laser + tez — Bada Boss ka kaala adda", floorA: "#120e1a", floorB: "#0f0b15", wall: "#352650", wallTop: "#4c3870", accent: "#ff5147", dark: true, twists: ["lights", "laser", "fast"] },
+      /* ---- 401–500 : Sab Twist Mix ---- */
+      { name: "Mix Chowk", sub: "Camera + tez + shield — mix shuru", floorA: "#1d2733", floorB: "#19222d", wall: "#3a4c63", wallTop: "#526b8a", accent: "#7fd4ff", dark: false, twists: ["camera", "fast", "shield"] },
+      { name: "Laser Haveli", sub: "Shield + chaabi + laser ek saath", floorA: "#2a2135", floorB: "#241c2e", wall: "#4a3a5e", wallTop: "#63507c", accent: "#ff7ac0", dark: false, twists: ["shield", "door", "laser"] },
+      { name: "Tez Sheher", sub: "Tez guard + camera + laser — rukna mana hai", floorA: "#26221a", floorB: "#201d16", wall: "#54492f", wallTop: "#72623f", accent: "#ff5c5c", dark: false, twists: ["fast", "camera", "laser"] },
+      { name: "Andhera Sheher", sub: "Andhera + camera + shield — sheher ki aakhri raat", floorA: "#10151d", floorB: "#0d1218", wall: "#2a3646", wallTop: "#3f5269", accent: "#8fd0ff", dark: true, twists: ["lights", "camera", "shield"] },
+      { name: "Final Godown", sub: "Shield + chaabi + laser + tez — Mini-Boss ka godown", floorA: "#1b2536", floorB: "#182130", wall: "#33465f", wallTop: "#46597a", accent: "#f0c94e", dark: false, twists: ["shield", "door", "laser", "fast"] },
+      { name: "Kaal Chowk", sub: "Camera + tez + chaabi — Kaal ka chowk", floorA: "#241a20", floorB: "#1e151a", wall: "#4e3642", wallTop: "#6b4c5b", accent: "#f08ab0", dark: false, twists: ["camera", "fast", "door"] },
+      { name: "Aakhri Surang", sub: "Andhera + laser + shield — aakhri surang", floorA: "#12161d", floorB: "#0f1319", wall: "#2a3442", wallTop: "#3e4f63", accent: "#ff5c5c", dark: true, twists: ["lights", "laser", "shield"] },
+      { name: "Boss Ka Mahal", sub: "Camera + shield + chaabi + laser — mahal ka jaal", floorA: "#2b1f2e", floorB: "#241a27", wall: "#553d5e", wallTop: "#73547f", accent: "#e6a8ff", dark: false, twists: ["camera", "shield", "door", "laser"] },
+      { name: "Toofani Adda", sub: "Tez + shield + laser + camera — toofan", floorA: "#1e2c33", floorB: "#19262c", wall: "#3d5866", wallTop: "#567687", accent: "#8ad4f0", dark: false, twists: ["fast", "shield", "laser", "camera"] },
+      { name: "Aakhri Adda", sub: "SAB twist ek saath + andhera — sabse aakhri chunauti", floorA: "#150f20", floorB: "#110b19", wall: "#443257", wallTop: "#5d4675", accent: "#ff5147", dark: true, twists: ["camera", "fast", "shield", "door", "laser", "lights"] }
+    ];
+    const ZONES_ALL = ZONES.concat(ZONES_EXTRA);
+    const zoneIdxFor = n => Math.min(ZONES_ALL.length - 1, Math.max(0, Math.floor((n - 1) / 10)));
+    const zoneForLevel = n => ZONES_ALL[zoneIdxFor(n)];
     const TWIST_TEXT = {
       camera: "📷 Camera ghum raha hai — uski roshni me zyada der khade rahe to paas ke guard alert ho jayenge.",
       fast: "⚡ Ek Tez Guard hai — wo aam guard se bahut tez bhagta hai.",
@@ -946,6 +1177,37 @@
       if (!zone.twists.length) return "Naya twist: abhi koi nahi — bas chhup ke peeche se vaar karo.";
       return zone.twists.map(t => TWIST_TEXT[t]).join(" ");
     }
+    /* ============================================================
+       MISSIONS — har level ka kaam badalta rehta hai, taaki game
+       boring na ho:
+       • targets (aam): saare guards khatm karo.
+       • gems (har 5th me se ek, Level 11+): guards + SAARE gems
+         uthane par hi jeet — sirf guards marne se level complete nahi.
+       • ghost (har 5th, Level 11+, boss level par nahi): bina kisi
+         guard ka shak pakka hue (alert 0.8) jeeto — warna mission fail.
+       • key (chaabi-darwaza wale zone me): chaabi wala guard → chaabi
+         → band darwaza kholo, phir saare target khatm karo. */
+    function missionFor(n) {
+      if (n >= 11 && n % 50 !== 0) {
+        if (n % 5 === 3) return { type: "gems", label: "💎 Gem Mission: Saare guards khatm karo AUR saare gems bhi uthao — tabhi jeet milegi!" };
+        if (n % 5 === 0) return { type: "ghost", label: "👻 Ghost Mission: Bina kisi guard ko pakka shak hue jeeto — kisi ka alert full hua to mission fail!" };
+      }
+      if (zoneForLevel(n).twists.includes("door")) return { type: "key", label: "🔑 Chaabi Mission: Chaabi wale guard ko maro, chaabi uthao, band darwaza kholo — phir saare target khatm karo." };
+      return { type: "targets", label: "🎯 Mission: Saare guards ko chhup ke, peeche se vaar karke khatm karo." };
+    }
+    /* ============================================================
+       DRESS UNLOCKS — jeet par coins milte hain; lifetime coins
+       (coinsEarned) in numbers tak pahunche to nayi dress/topi
+       unlock hoti hai aur apne aap pehen li jaati hai. Dress
+       button se unlock hui dresson me badal sakte ho. */
+    const OUTFITS = [
+      { name: "Classic Chhupa — Kaali Topi", at: 0,    cap: "#141a21", jacket: "#0d3f37", light: "#14685a" },
+      { name: "Neeli Topi Style",            at: 600,  cap: "#2456d6", jacket: "#0d3f37", light: "#14685a" },
+      { name: "Lal Jacket Style",            at: 2000, cap: "#141a21", jacket: "#8f1a10", light: "#c23325" },
+      { name: "Morcha Green Style",          at: 5000, cap: "#3d6647", jacket: "#274435", light: "#3d6647" },
+      { name: "Sunehra Raja Style",          at: 10000, cap: "#f5a301", jacket: "#443257", light: "#5d4675" },
+      { name: "Diamond Boss Style",          at: 18000, cap: "#bfe6ff", jacket: "#1d2b3a", light: "#3d6a94" }
+    ];
     const cv = document.getElementById("game");
     const ctx2 = cv.getContext("2d");
     const stage = document.getElementById("stage");
@@ -957,7 +1219,13 @@
        player se >= 4.5 tile door — spawn par koi guard player ko
        dekh hi nahi sakta (vision range 3.4 tile hai). */
     function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-    function guardCountFor(n) { if (n >= 100) return 4; if (n <= 3) return n + 2; return Math.min(7, 5 + Math.floor((n - 4) / 24)); }
+    function guardCountFor(n) {
+      if (n <= 3) return n + 2;
+      if (n % 100 === 0) return 4;               // Bada Boss level — boss ke saath 4 guard
+      if (n % 50 === 0) return 5;                // Mini-Boss level
+      if (n <= 100) return Math.min(7, 5 + Math.floor((n - 4) / 24));
+      return Math.min(8, 6 + Math.floor((n - 100) / 150)); // 101+ dheere-dheere 8 tak
+    }
     function genLevelData(n) {
       const GC = 14, GR = 10;
       for (let attempt = 0; attempt < 400; attempt++) {
@@ -966,7 +1234,7 @@
         const walls = [];
         const grid = [];
         for (let y = 0; y < GR; y++) { const row = []; for (let x = 0; x < GC; x++) row.push(x === 0 || y === 0 || x === GC - 1 || y === GR - 1 ? 1 : 0); grid.push(row); }
-        const nBlocks = 4 + Math.floor(rnd() * 3) + Math.min(3, Math.floor(n / 30));
+        const nBlocks = 4 + Math.floor(rnd() * 3) + Math.min(3, Math.floor(n / 30)) + (n >= 301 ? 1 : 0);
         for (let b = 0; b < nBlocks; b++) {
           const horiz = rnd() < 0.5;
           const len = 1 + Math.floor(rnd() * 3);
@@ -1001,26 +1269,29 @@
           guards.push({ spawn: s, waypoints: wps });
         }
         if (bad) continue;
-        let boss = null, bossWaypoints = null;
-        if (n >= 100) {
+        let boss = null, bossWaypoints = null, bossKind = null;
+        if (n % 50 === 0) {
           boss = take(c => distP(c) >= 6);
           if (!boss) continue;
+          bossKind = n % 100 === 0 ? "big" : "mini";
           bossWaypoints = [boss];
           for (let wpi = 0; wpi < 2; wpi++) { const wcell = take(c => { const d = Math.hypot(c[0] - boss[0], c[1] - boss[1]); return d >= 2 && d <= 6; }); if (wcell) bossWaypoints.push(wcell); }
+          if (bossWaypoints.length < 2) continue;
         }
         const gemCount = 3 + (n % 3);
         const gems = [];
         for (let i = 0; i < gemCount; i++) { const gm = take(c => distP(c) >= 2); if (!gm) { bad = true; break; } gems.push(gm); }
         if (bad) continue;
-        return { walls, player, gems, guards, boss, bossWaypoints, par: 80 + n };
+        return { walls, player, gems, guards, boss, bossWaypoints, bossKind, par: 80 + Math.min(160, n) };
       }
       // Fallback (practically kabhi nahi aata): khula map, door ke guards
       const gc = guardCountFor(n);
-      const spots = [[12, 1], [12, 8], [2, 1], [7, 1], [12, 4], [2, 5], [7, 8]];
+      const spots = [[12, 1], [12, 8], [2, 1], [7, 1], [12, 4], [2, 5], [7, 8], [5, 8]];
       return {
         walls: [], player: [1, 8], gems: [[12, 2], [7, 4], [2, 2]],
         guards: spots.slice(0, gc).map(s => ({ spawn: s, waypoints: [s, [7, 4]] })),
-        boss: n >= 100 ? [12, 1] : null, bossWaypoints: n >= 100 ? [[12, 1], [7, 2]] : null, par: 80 + n
+        boss: n % 50 === 0 ? [12, 1] : null, bossWaypoints: n % 50 === 0 ? [[12, 1], [7, 2]] : null,
+        bossKind: n % 50 === 0 ? (n % 100 === 0 ? "big" : "mini") : null, par: 80 + Math.min(160, n)
       };
     }
     /* LEVELGEN END */
@@ -1069,22 +1340,30 @@
         ]
       }
     ];
-    /* Level 4–100: seeded generation — wahi level har baar waisa hi.
-       Level 100 par Boss Kaal Bhai + 4 bodyguard. */
-    for (let n = 4; n <= 100; n++) {
+    /* Level 4–500: seeded generation — wahi level har baar waisa hi.
+       Har 50 par Mini-Boss (2 vaar), har 100 par Bada Boss Kaal Bhai
+       (3–5 vaar, level ke saath sakht) + 4 bodyguard. */
+    for (let n = 4; n <= 500; n++) {
       const gl = genLevelData(n);
+      const isBig = gl.bossKind === "big", isMini = gl.bossKind === "mini";
+      const bHp = isBig ? 3 + Math.min(2, Math.floor(n / 100) - 1) : (isMini ? 2 : 0);
       LEVELS.push({
-        name: n === 100 ? "Level 100 — Boss Kaal Bhai" : "Level " + n + " — " + zoneForLevel(n).name,
-        brief: n === 100
-          ? "Mission: Aakhri ladai! Boss Kaal Bhai ko 3 vaar karke harao aur uske 4 bodyguard bhi khatm karo. Boss bada hai aur tez peecha karta hai."
-          : "Mission: " + zoneForLevel(n).name + " — " + zoneForLevel(n).sub + ". " + gl.guards.length + " guards ko chhup ke khatm karo. Peeli roshni (torch cone) me dikhe to pakde jaoge. Gems bonus hain.",
+        name: isBig ? "Level " + n + " — Bada Boss Kaal Bhai" : isMini ? "Level " + n + " — Mini Boss" : "Level " + n + " — " + zoneForLevel(n).name,
+        brief: isBig
+          ? "Mission: Badi ladai! Boss Kaal Bhai ko " + bHp + " vaar karke harao aur uske 4 bodyguard bhi khatm karo. Boss bada hai, tez peecha karta hai aur har vaar par alert chillata hai."
+          : isMini
+            ? "Mission: Mini-Boss Chhota Kaal aaya hai — use 2 vaar lagte hain. Uske 5 bodyguard bhi khatm karo. Peeche se vaar, andhere me raho."
+            : "Mission: " + zoneForLevel(n).name + " — " + zoneForLevel(n).sub + ". " + gl.guards.length + " guards ko chhup ke khatm karo. Peeli roshni (torch cone) me dikhe to pakde jaoge. Gems bonus hain.",
         par: gl.par,
         walls: gl.walls,
         player: gl.player,
         gems: gl.gems,
         guards: gl.guards,
         boss: gl.boss,
-        bossWaypoints: gl.bossWaypoints
+        bossWaypoints: gl.bossWaypoints,
+        bossKind: gl.bossKind || null,
+        bossHp: bHp,
+        bossName: isBig ? "Boss Kaal Bhai" : (isMini ? "Mini Boss Chhota Kaal" : null)
       });
     }
     /* Bodyguard looks ke naam — look index ke hisaab se */
@@ -1160,9 +1439,11 @@
       player: null, guards: [], gems: [], boss: null,
       time: 0, kills: 0, gemsGot: 0, maxAlertSeen: 0,
       keys: {}, winTimer: -1, shake: 0, bubble: null, wasHidden: false,
-      zone: ZONES[0], camera: null, camSeen: 0, camCool: 0,
+      zone: ZONES_ALL[0], camera: null, camSeen: 0, camCool: 0,
       door: null, keyDrop: null, hasKey: false,
-      laser: null, laserCool: 0, lightsOn: 0, switchTile: null
+      laser: null, laserCool: 0, lightsOn: 0, switchTile: null,
+      mission: "targets", gemMissionTold: false,
+      coins: 0, coinsEarned: 0, outfit: 0
     };
 
     /* ---------------- Characters & voice settings ----------------
@@ -1177,7 +1458,7 @@
       { id: "taklu",  name: "Guard Taklu",    sub: "Takla, kala chashma bodyguard", sample: "Taklu ne dekh liya! Ab bhaag ke dikha!" },
       { id: "pintu",  name: "Guard Pintu",    sub: "Hari uniform, patla bodyguard", sample: "Pakda! Pintu ke saamne aa gaya tu!" },
       { id: "chotu",  name: "Guard Chotu",    sub: "Peeli uniform, chhota kad bodyguard", sample: "Chotu chhota hai, par nazar tez hai — dekh liya!" },
-      { id: "boss",   name: "Boss Kaal Bhai", sub: "Level 100 ka boss", sample: "Kaun aaya hai Kaal Bhai ke ilaake me?!" }
+      { id: "boss",   name: "Boss Kaal Bhai", sub: "Boss levels ka boss (har 50 par mini, har 100 par bada)", sample: "Kaun aaya hai Kaal Bhai ke ilaake me?!" }
     ];
     const VOICE_DEFAULTS = {
       hero:   { voiceURI: "", pitch: 1.05, rate: 1.02 },
@@ -1213,7 +1494,7 @@
         case "1-10": return n <= 10;
         case "11-50": return n >= 11 && n <= 50;
         case "51-100": return n >= 51 && n <= 100;
-        case "100": return n === 100;
+        case "100": return n % 100 === 0;
         default: return true;
       }
     }
@@ -1230,6 +1511,7 @@
       try {
         localStorage.setItem(SAVE_KEY, JSON.stringify({
           unlocked: G.unlocked, stars: G.stars, unlockAll: G.unlockAll,
+          coins: G.coins, coinsEarned: G.coinsEarned, outfit: G.outfit,
           audio: { on: AudioSys.on, voiceOn: AudioSys.voiceOn, volume: AudioSys.volume, mutedCats: AudioSys.mutedCats },
           voices: VOICE_SETTINGS, settings: SETTINGS
         }));
@@ -1242,6 +1524,10 @@
         if (typeof s.unlocked === "number") G.unlocked = Math.max(1, Math.min(LEVELS.length, s.unlocked));
         if (s.stars && typeof s.stars === "object") G.stars = s.stars;
         G.unlockAll = !!s.unlockAll;
+        if (typeof s.coins === "number") G.coins = Math.max(0, Math.floor(s.coins));
+        if (typeof s.coinsEarned === "number") G.coinsEarned = Math.max(0, Math.floor(s.coinsEarned));
+        if (typeof s.outfit === "number") G.outfit = Math.max(0, Math.min(OUTFITS.length - 1, Math.floor(s.outfit)));
+        while (G.outfit > 0 && G.coinsEarned < OUTFITS[G.outfit].at) G.outfit--;
         if (s.audio) {
           AudioSys.on = s.audio.on !== false;
           AudioSys.voiceOn = s.audio.voiceOn !== false;
@@ -1322,8 +1608,9 @@
           charId: GUARD_DEFS[lk].charId,
           name: GUARD_DEFS[lk].name,
           bubble: null, lineAt: {}, invulnT: 0,
-          x: tileC(gd.spawn[0]), y: tileC(gd.spawn[1]), r: 15, speed: 74, hp: 1,
+          x: tileC(gd.spawn[0]), y: tileC(gd.spawn[1]), r: 15, speed: 74 + Math.min(16, Math.floor((idx + 1) / 50) * 2), hp: 1,
           fast: false, shield: false, hasKey: false, discovered: false,
+          trait: null, visionMul: 1, reactMul: 1,
           waypoints: gd.waypoints, wp: 0, path: [], pauseT: 0, scanBase: 0,
           face: Math.PI / 2, alert: 0, dead: false, deadT: 0, spottedPlayed: false, scanDir: 1,
           mode: "patrol", lastSeen: null, loseT: 0, searchT: 0, repathT: 0, runPlayed: false,
@@ -1335,10 +1622,12 @@
       });
       G.boss = null;
       if (L.boss) {
+        const bHp = L.bossHp || 3;
         const b = {
-          isBoss: true, look: 5, charId: "boss", name: "Boss Kaal Bhai",
-          hp: 3, angerPlayed: false, bubble: null, lineAt: {}, invulnT: 0,
-          x: tileC(L.boss[0]), y: tileC(L.boss[1]), r: 22, speed: 92,
+          isBoss: true, look: 5, charId: "boss", name: L.bossName || "Boss Kaal Bhai",
+          hp: bHp, maxHp: bHp, angerPlayed: false, bubble: null, lineAt: {}, invulnT: 0,
+          trait: null, visionMul: 1, reactMul: 1,
+          x: tileC(L.boss[0]), y: tileC(L.boss[1]), r: 22, speed: 92 + Math.min(20, Math.floor((idx + 1) / 40)),
           waypoints: (L.bossWaypoints && L.bossWaypoints.length) ? L.bossWaypoints : [L.boss],
           wp: 0, path: [], pauseT: 0, scanBase: 0,
           face: Math.PI / 2, alert: 0, dead: false, deadT: 0, spottedPlayed: false, scanDir: 1,
@@ -1409,7 +1698,24 @@
         }
         if (far) G.switchTile = { tx: far[0], ty: far[1], x: tileC(far[0]), y: tileC(far[1]) };
       }
-      document.getElementById("missionText").textContent = "📍 " + zone.name + " — " + zone.sub + ". " + L.brief + " " + twistTextFor(zone);
+      /* ---- Guard behaviour variety — sab guard ek jaise nahi:
+         🦅 Door-Drishti (Level 61+): aam se 32% door tak dekhta hai.
+         😬 Jaldi-Shak (Level 121+): shak 55% tez pakka hota hai.
+         (Tez guard aur shield guard zone twists se aate hi hain.) ---- */
+      const nLvl = idx + 1;
+      const traitPool = plainGuards.filter(g => !g.fast && !g.shield);
+      if (nLvl >= 61 && traitPool.length >= 2) {
+        const eg = traitPool[traitPool.length - 1];
+        eg.trait = "eagle"; eg.visionMul = 1.32; eg.name = eg.name + " 🦅";
+      }
+      if (nLvl >= 121) {
+        const ng = traitPool.find(g => !g.trait);
+        if (ng) { ng.trait = "nervous"; ng.reactMul = 1.55; ng.name = ng.name + " 😬"; }
+      }
+      /* ---- Mission — har level ka kaam alag ---- */
+      const msn = missionFor(nLvl);
+      G.mission = msn.type; G.gemMissionTold = false;
+      document.getElementById("missionText").textContent = "📍 " + zone.name + " — " + zone.sub + ". " + L.brief + " " + twistTextFor(zone) + " " + msn.label;
       document.getElementById("btnPlay").textContent = "▶  " + L.name.split("—")[0].trim() + " Khelo";
       updateHUD();
     }
@@ -1768,9 +2074,9 @@
          alert ka koi matlab nahi. */
       if (!G.guards.every(x => x.dead)) bodyAlert(g);
       updateHUD();
-      if (G.guards.every(x => x.dead)) G.winTimer = 0.7;
+      maybeWin();
     }
-    /* Boss ko ek vaar me nahi — 3 hit lagte hain. Har hit par boss
+    /* Boss ko ek vaar me nahi — kai hit lagte hain. Har hit par boss
        apni hit line bolta hai, player peeche dhakel jaata hai taaki
        dobara paas jaake vaar karna pade, aur boss gusse me chase
        mode me aa jaata hai. */
@@ -1795,12 +2101,12 @@
         broadcastAlert(g, { x: p.x, y: p.y });
       }
       updateHUD();
-      if (G.guards.every(x => x.dead)) G.winTimer = 0.7;
+      maybeWin();
     }
     function guardSeesPlayer(g) {
       const p = G.player;
       const dx = p.x - g.x, dy = p.y - g.y, dist = Math.hypot(dx, dy);
-      if (dist >= TILE * GD().vision) return false;
+      if (dist >= TILE * GD().vision * (g.visionMul || 1)) return false;
       const ang = Math.atan2(dy, dx);
       return Math.abs(angDiff(ang, g.face)) < 0.72 && losClear(g.x, g.y, p.x, p.y);
     }
@@ -1812,7 +2118,8 @@
         const dist = Math.hypot(p.x - g.x, p.y - g.y);
         const seen = guardSeesPlayer(g);
         if (seen) {
-          const rate = (1.7 - (dist / (TILE * GD().vision)) * 1.05) * GD().react;
+          const gv = GD().vision * (g.visionMul || 1);
+          const rate = (1.7 - (dist / (TILE * gv)) * 1.05) * GD().react * (g.reactMul || 1);
           g.alert = Math.min(1, g.alert + rate * dt);
           if (g.alert > 0.45 && !g.spottedPlayed) {
             g.spottedPlayed = true;
@@ -1839,6 +2146,8 @@
           if (g.alert < 0.2) g.spottedPlayed = false;
         }
         G.maxAlertSeen = Math.max(G.maxAlertSeen, g.alert);
+        // Ghost Mission — kisi ka shak pakka (0.8) hua to mission fail
+        if (G.mission === "ghost" && G.maxAlertSeen >= 0.8) { ghostFail(); return; }
         if (g.alert > 0.55) anyHigh = true;
         if (g.alert >= 1) { caught(g); return; }
         // contact kill
@@ -1849,9 +2158,36 @@
     function caught(g) {
       G.state = "caught"; G.shake = 0.35;
       stage.classList.remove("alert");
+      const ct = document.getElementById("caughtText");
+      if (ct) ct.textContent = "Guard ne dekh liya aur goli chala di. Peeche se, andhere me raho — roshni wala cone hamesha dekho.";
       if (AudioSys.ensure()) { try { Synth.shot(AudioSys.ctx, AudioSys.master); } catch (e) {} }
       AudioSys.playTrigger("caught", "Pakde gaye");
       showOverlay("ovCaught");
+    }
+    /* Ghost Mission fail — pakde nahi gaye, par kisi guard ka shak
+       pakka ho gaya, isiliye bina-alert wala mission khatm. */
+    function ghostFail() {
+      if (G.state !== "play") return;
+      G.state = "caught"; G.shake = 0.35;
+      stage.classList.remove("alert");
+      const ct = document.getElementById("caughtText");
+      if (ct) ct.textContent = "Alert ho gaya! Ye Ghost Mission tha — bina kisi guard ko pakka shak hue jeetna tha. Deewar ke peeche chhup ke, peeche se vaar karo.";
+      AudioSys.playTrigger("caught", "Ghost mission fail — alert ho gaya");
+      showOverlay("ovCaught");
+    }
+    /* Jeet ki shart — saare target khatm; Gem Mission me uske
+       saath saare gems bhi chahiye (guards khatm hon par gems
+       bache hon to pehle bubble se batao, jeet roko). */
+    function maybeWin() {
+      if (!G.guards.every(x => x.dead)) return;
+      if (G.mission === "gems" && G.gemsGot < LEVELS[G.levelIdx].gems.length) {
+        if (!G.gemMissionTold) {
+          G.gemMissionTold = true;
+          showBubble("Saare guard khatm! Ab bache hue gems uthao — Gem Mission hai.");
+        }
+        return;
+      }
+      if (G.winTimer < 0) G.winTimer = 0.7;
     }
     function checkGems() {
       const p = G.player;
@@ -1861,6 +2197,7 @@
           AudioSys.playClip(CLIPS.find(c => c.id === "uti2"), "Gem mila");
           showBubble("Gem mila! Kya baat hai!");
           updateHUD();
+          maybeWin();
         }
       }
     }
@@ -1932,16 +2269,32 @@
     function winLevel() {
       G.state = "win";
       const L = LEVELS[G.levelIdx];
+      const ln = G.levelIdx + 1;
       let stars = 1;
       if (G.gemsGot === L.gems.length) stars++;
       if (G.time <= L.par) stars++;
+      /* ---- Inam: coins + dress unlock ---- */
+      let coins = 20 + stars * 10;
+      if (ln % 100 === 0) coins += 150; else if (ln % 50 === 0) coins += 75;
+      if (G.mission === "ghost") coins += 30;
+      if (G.gemsGot === L.gems.length) coins += 15;
+      G.coins += coins; G.coinsEarned += coins;
+      let unlockMsg = "";
+      while (G.outfit + 1 < OUTFITS.length && G.coinsEarned >= OUTFITS[G.outfit + 1].at) {
+        G.outfit++;
+        unlockMsg = " 🎉 Nayi dress unlock: " + OUTFITS[G.outfit].name + "! (Dress button se badal sakte ho)";
+        refreshPortraits();
+      }
       document.getElementById("winStars").innerHTML =
         [1, 2, 3].map(i => i <= stars ? "★" : '<span class="off">★</span>').join("");
       document.getElementById("winText").textContent =
         "Time: " + fmtTime(G.time) + " (par " + fmtTime(L.par) + ") • Gems: " + G.gemsGot + "/" + L.gems.length +
-        (G.gemsGot === L.gems.length ? " • Saare gems — zabardast!" : "");
+        (G.gemsGot === L.gems.length ? " • Saare gems — zabardast!" : "") +
+        (G.mission === "ghost" ? " • 👻 Ghost Mission safal!" : "") +
+        " • 🪙 +" + coins + " coins (kul " + G.coins + ")" + unlockMsg;
       document.getElementById("btnNext").disabled = G.levelIdx >= LEVELS.length - 1;
-      document.getElementById("btnNext").textContent = G.levelIdx >= LEVELS.length - 1 ? "Saare 100 Level Complete!" : "Agla Level →";
+      document.getElementById("btnNext").textContent = G.levelIdx >= LEVELS.length - 1 ? "Saare 500 Level Complete! 🎉" : "Agla Level →";
+      updateHUD();
       if (!G.stars[G.levelIdx] || G.stars[G.levelIdx] < stars) G.stars[G.levelIdx] = stars;
       AudioSys.playTrigger("win", "Level complete");
       const csWin = (typeof pickCustom === "function") ? pickCustom("win", "hero") : null;
@@ -1962,6 +2315,7 @@
       document.getElementById("hudKey").textContent = G.hasKey ? "🔑 Mil gayi" : (G.door && !G.door.open ? "🔒 Band darwaza" : "—");
       document.getElementById("hudTargets").textContent = G.guards.filter(g => !g.dead).length;
       document.getElementById("hudGems").textContent = G.gemsGot + " / " + L.gems.length;
+      document.getElementById("hudCoins").textContent = G.coins + " 🪙";
       document.getElementById("hudTime").textContent = fmtTime(G.time);
     }
 
@@ -1986,13 +2340,14 @@
     }
     /* Bada portrait — start screen aur HUD strip ke liye (160x160 space) */
     function drawHeroPortrait(g, S) {
+      const OUT = OUTFITS[G.outfit] || OUTFITS[0];
       const u = S / 160;
       g.save(); g.scale(u, u);
       g.fillStyle = "#f5a301"; g.fillRect(0, 0, 160, 160);
       g.fillStyle = "#e08e00"; g.beginPath(); g.arc(80, 86, 66, 0, Math.PI * 2); g.fill();
-      // kandhe + dark jacket
-      g.fillStyle = "#0d3f37"; rr(g, 20, 122, 120, 46, 16); g.fill();
-      g.fillStyle = "#12a58c"; rr(g, 34, 130, 92, 10, 5); g.fill();
+      // kandhe + jacket (unlock hui dress ka rang)
+      g.fillStyle = OUT.jacket; rr(g, 20, 122, 120, 46, 16); g.fill();
+      g.fillStyle = OUT.light; rr(g, 34, 130, 92, 10, 5); g.fill();
       g.fillStyle = "#f5a301"; g.fillRect(78, 124, 4, 40);
       // gardan + kaan
       g.fillStyle = "#b96f35"; g.fillRect(68, 100, 24, 26);
@@ -2001,8 +2356,8 @@
       g.beginPath(); g.arc(117, 76, 8, 0, Math.PI * 2); g.fill();
       // chehra
       g.beginPath(); g.arc(80, 72, 37, 0, Math.PI * 2); g.fill();
-      // kaali topi
-      drawCap(g, 80, 66, 37, "#141a21");
+      // topi (unlock hui dress ka rang)
+      drawCap(g, 80, 66, 37, OUT.cap);
       g.fillStyle = "#f5a301"; g.beginPath(); g.arc(80, 26, 4.5, 0, Math.PI * 2); g.fill();
       // kala chashma
       g.fillStyle = "#0b0e12"; rr(g, 48, 64, 64, 19, 8); g.fill();
@@ -2023,6 +2378,7 @@
     }
     /* In-game hero sprite — proper cartoon figure, sirf gol dot nahi */
     function drawHeroSprite(g, x, y, face, moving, t) {
+      const OUT = OUTFITS[G.outfit] || OUTFITS[0];
       const bob = moving ? Math.abs(Math.sin(t * 13)) * 2 : Math.sin(t * 2.2) * 0.7;
       g.save(); g.translate(x, y - bob);
       g.fillStyle = "rgba(0,0,0,.4)";
@@ -2032,18 +2388,18 @@
       g.fillStyle = "#10151c";
       rr(g, -11 + step, 12, 9, 6, 2.5); g.fill();
       rr(g, 2 - step, 12, 9, 6, 2.5); g.fill();
-      // dark jacket body
-      g.fillStyle = "#0d3f37"; rr(g, -13, -3, 26, 18, 7); g.fill();
-      g.fillStyle = "#14685a"; rr(g, -5, -3, 10, 15, 4); g.fill();
+      // jacket body (unlock hui dress ka rang)
+      g.fillStyle = OUT.jacket; rr(g, -13, -3, 26, 18, 7); g.fill();
+      g.fillStyle = OUT.light; rr(g, -5, -3, 10, 15, 4); g.fill();
       g.fillStyle = "#10151c"; g.fillRect(-13, 9, 26, 3.4);
       g.fillStyle = "#f5a301"; g.fillRect(-2, 9.6, 4, 2.4);
       // baaya haath
-      g.strokeStyle = "#0d3f37"; g.lineWidth = 5; g.lineCap = "round";
+      g.strokeStyle = OUT.jacket; g.lineWidth = 5; g.lineCap = "round";
       g.beginPath(); g.moveTo(-12, 0); g.lineTo(-15, 10); g.stroke();
       g.fillStyle = "#d98e57"; g.beginPath(); g.arc(-15, 11, 2.8, 0, Math.PI * 2); g.fill();
       // daaya haath + khanjar, facing ki taraf
       const hx = 11 + Math.cos(face) * 9, hy = 2 + Math.sin(face) * 9;
-      g.strokeStyle = "#0d3f37"; g.lineWidth = 5;
+      g.strokeStyle = OUT.jacket; g.lineWidth = 5;
       g.beginPath(); g.moveTo(11, 0); g.lineTo(hx, hy); g.stroke();
       g.fillStyle = "#e8eef4";
       g.beginPath();
@@ -2056,8 +2412,8 @@
       g.beginPath(); g.arc(-11, -12, 3, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.arc(11, -12, 3, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.arc(0, -13, 11, 0, Math.PI * 2); g.fill();
-      // kaali topi
-      drawCap(g, 0, -13, 11, "#141a21");
+      // topi (unlock hui dress ka rang)
+      drawCap(g, 0, -13, 11, OUT.cap);
       // kala chashma
       g.fillStyle = "#0b0e12"; rr(g, -9.5, -15.5, 19, 6, 3); g.fill();
       g.fillStyle = "rgba(255,255,255,.35)"; rr(g, -7, -14.6, 6, 2, 1); g.fill();
@@ -2391,8 +2747,8 @@
       ctx2.clearRect(0, 0, cv.width, cv.height);
       if (G.shake > 0) ctx2.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
       // floor — zone ke rang + halki sajawat (har zone alag maidan)
-      const zone = G.zone || ZONES[0];
-      const zi = ZONES.indexOf(zone);
+      const zone = G.zone || ZONES_ALL[0];
+      const zi = ZONES_ALL.indexOf(zone) % 10;
       for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
         ctx2.fillStyle = (x + y) % 2 ? zone.floorA : zone.floorB;
         ctx2.fillRect(x * TILE, y * TILE, TILE, TILE);
@@ -2428,7 +2784,7 @@
       // vision cones (under characters)
       for (const g of G.guards) {
         if (g.dead) continue;
-        const range = TILE * GD().vision;
+        const range = TILE * GD().vision * (g.visionMul || 1);
         const grad = ctx2.createRadialGradient(g.x, g.y, 8, g.x, g.y, range);
         const hot = g.alert > 0.45;
         grad.addColorStop(0, hot ? "rgba(255,90,60,.40)" : "rgba(255,196,64,.34)");
@@ -2551,11 +2907,12 @@
         ctx2.restore();
         if (!g.isBoss) drawGuardName(g.x, g.y, g.name);
         const topOff = g.isBoss ? 56 : 58;
-        // boss HP pips (3 hit)
-        if (g.isBoss && g.hp < 3) {
-          for (let i = 0; i < 3; i++) {
+        // boss HP pips (mini 2 hit, bada boss 3–5 hit)
+        if (g.isBoss && g.hp < (g.maxHp || 3)) {
+          const mh = g.maxHp || 3;
+          for (let i = 0; i < mh; i++) {
             ctx2.fillStyle = i < g.hp ? "#ff5147" : "rgba(255,255,255,.28)";
-            ctx2.beginPath(); ctx2.arc(g.x - 12 + i * 12, g.y - 62, 4, 0, Math.PI * 2); ctx2.fill();
+            ctx2.beginPath(); ctx2.arc(g.x - (mh - 1) * 6 + i * 12, g.y - 62, 4, 0, Math.PI * 2); ctx2.fill();
           }
         }
         // shield guard — chaandi ki shield ring + bachi hui taakat ke nishan
@@ -2870,8 +3227,11 @@
     document.getElementById("admUnlockAll").addEventListener("change", ev => { G.unlockAll = ev.target.checked; saveGame(); });
     document.getElementById("btnResetProgress").addEventListener("click", ev => {
       G.unlocked = 1; G.stars = {}; G.unlockAll = false;
+      G.coins = 0; G.coinsEarned = 0; G.outfit = 0;
       document.getElementById("admUnlockAll").checked = false;
       saveGame();
+      if (typeof refreshPortraits === "function") refreshPortraits();
+      if (typeof updateHUD === "function") updateHUD();
       const b = ev.target; const old = b.textContent; b.textContent = "Ho gaya ✓";
       setTimeout(() => { b.textContent = old; }, 1200);
     });
@@ -2885,7 +3245,7 @@
        ============================================================ */
     const RANGE_OPTS = [
       ["all", "Sab level"], ["1-10", "Level 1–10"], ["11-50", "Level 11–50"],
-      ["51-100", "Level 51–100"], ["100", "Sirf Level 100"]
+      ["51-100", "Level 51–100"], ["100", "Sirf Bade Boss Level (100, 200, …)"]
     ];
     function fillRangeSelect(sel, val) {
       sel.innerHTML = "";
@@ -3177,7 +3537,7 @@
       const rl = (RANGE_OPTS.find(o => o[0] === r) || RANGE_OPTS[0])[1];
       if (clip.id === SIGNATURE_ID) return "Har level — start par (" + rl + ")";
       if (clip.lvl !== undefined && clip.lvl !== null) return "Sirf Level " + (clip.lvl + 1);
-      if (clip.cat === "boss") return "Sirf Level 100";
+      if (clip.cat === "boss") return "Boss levels (50, 100, 150, …)";
       return rl;
     }
     function setMemeStatus(msg) {
@@ -3781,6 +4141,25 @@
       }
     });
 
+    /* ---------------- Dress (outfit) ---------------- */
+    function refreshPortraits() {
+      for (const pid of ["portraitStart", "portraitHud"]) {
+        const pc = document.getElementById(pid);
+        if (pc) drawHeroPortrait(pc.getContext("2d"), pc.width);
+      }
+    }
+    document.getElementById("btnOutfit").addEventListener("click", () => {
+      const unlockedCount = OUTFITS.filter(o => G.coinsEarned >= o.at).length;
+      if (unlockedCount <= 1) {
+        showBubble("Pehle coins kamao — nayi dress " + OUTFITS[1].at + " coins par unlock hogi! Abhi: " + G.coinsEarned + " coins.");
+        return;
+      }
+      G.outfit = (G.outfit + 1) % unlockedCount;
+      saveGame();
+      refreshPortraits();
+      showBubble("Dress badal gayi: " + OUTFITS[G.outfit].name);
+    });
+
     /* ---------------- Boot ---------------- */
     loadSave();
     AudioSys.dialogueVol = SETTINGS.dialogueVol;
@@ -3799,10 +4178,7 @@
     document.getElementById("totalSounds").textContent = "Total sounds: " + CLIPS.length;
     document.getElementById("voiceSummary").textContent = "Har character ki apni awaaz hai — voice list tumhare device se aati hai.";
     loadLevel(0);
-    for (const pid of ["portraitStart", "portraitHud"]) {
-      const pc = document.getElementById(pid);
-      if (pc) drawHeroPortrait(pc.getContext("2d"), pc.width);
-    }
+    refreshPortraits();
     /* Alag Admin link — file admin.html naam se khuli ho ya URL me
        ?admin ho to seedha PIN setup/unlock screen kholo. Aam game
        link par ye kuch nahi karta: wahan Admin bilkul nahi dikhta. */
