@@ -419,17 +419,52 @@
       input[type="range"] { cursor: pointer; }
       .switch input { cursor: pointer; }
     </style>
+    <style>
+      /* ============================================================
+         UI COMPACT v13 — 1000 Level: phone par game jaldi dikhe,
+         upar wala hissa compact, koi text kata hua nahi.
+         ============================================================ */
+      @media (max-width: 700px) {
+        .wrap { padding: 10px 10px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .title-row { gap: 8px; margin: 0 0 2px; }
+        .title-row h1 { font-size: 27px; letter-spacing: .4px; }
+        .live-badge { padding: 5px 10px; font-size: 10.5px; letter-spacing: .8px; }
+        .tagline { font-size: 13px; line-height: 1.45; margin-bottom: 8px; }
+        .meta-pills { gap: 6px; margin-bottom: 10px; }
+        .meta-pills span { padding: 5px 10px; font-size: 12px; }
+        .hud { padding: 8px; gap: 6px; margin-bottom: 10px; border-radius: 14px; }
+        .hud .stat { padding: 5px 8px; font-size: 13px; border-radius: 9px; }
+        .hud .stat small { font-size: 8.5px; letter-spacing: 1.2px; }
+        .hud .stat span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; overflow-wrap: anywhere; }
+        .hud-actions .btn { min-height: 40px; }
+        .hero-strip { padding: 7px 10px 7px 7px; gap: 10px; margin-bottom: 10px; border-radius: 14px; }
+        .hero-strip canvas { width: 50px; height: 50px; border-radius: 11px; }
+        .hero-strip .who b { font-size: 15px; }
+        .hero-strip .who span { font-size: 11px; line-height: 1.3; display: block; }
+        .bubble { padding: 8px 11px; font-size: 13px; min-height: 38px; border-radius: 11px; }
+        .layout { gap: 12px; }
+        .stage { border-radius: 16px; }
+        .guide { margin-top: 12px; padding: 13px; }
+        .panel { padding: 14px; }
+        .lvl-grid { max-height: 52vh; }
+      }
+      @media (max-width: 380px) {
+        .title-row h1 { font-size: 24px; }
+        .hud .stat { font-size: 12px; padding: 5px 6px; }
+      }
+    </style>
   </head>
   <body>
     <div class="wrap">
       <div class="title-row">
         <h1 id="gameTitle">Shadow <span>Hunter</span></h1>
-        <span class="live-badge"><i></i>500 Level Stealth</span>
+        <span class="live-badge"><i></i>1000 Level Stealth</span>
       </div>
       <p class="tagline">Chhupa Bhai ke saath top-down stealth — chhup ke peeche se vaar karo, guard ki roshni se bacho, saare target khatm karo.</p>
       <div class="meta-pills" aria-label="Game ki khaasiyat">
-        <span>🎯 <b>500</b> Level</span>
-        <span>🗺️ <b>50</b> Naye Maidan</span>
+        <span>🎯 <b>1000</b> Level</span>
+        <span>🗺️ <b>100</b> Naye Maidan</span>
+        <span>🎬 <b>100</b> Meme Sound</span>
         <span>⚡ Har 10 Level <b>Naya Twist</b></span>
         <span>👑 Har 50 Mini-Boss · Har 100 <b>Bada Boss</b></span>
         <span>🪙 Jeet par <b>Coin + Dress Unlock</b></span>
@@ -557,7 +592,7 @@
                       <button class="btn active" type="button" data-tab="dashboard">📊 Dashboard</button>
                       <button class="btn" type="button" data-tab="voice">🎙️ Voice</button>
                       <button class="btn" type="button" data-tab="dialogue">💬 Dialogue</button>
-                      <button class="btn" type="button" data-tab="meme">🎬 50 Meme Change</button>
+                      <button class="btn" type="button" data-tab="meme">🎬 100 Meme Change</button>
                       <button class="btn" type="button" data-tab="music">🎵 Music / Speed</button>
                       <button class="btn" type="button" data-tab="custom">➕ Mere Sound</button>
                       <button class="btn" type="button" data-tab="backup">💾 Backup / Reset</button>
@@ -605,17 +640,17 @@
                         <div class="adm-sec" id="secDialogue">
                           <h3>Dialogue — ON/OFF, Level, Preview</h3>
                           <div class="adm-field"><label for="admDlgVol">Dialogue volume</label><input type="range" id="admDlgVol" min="0" max="100" value="100" /><b id="admDlgVolVal">100%</b></div>
-                          <p class="voice-note">Saare 50 built-in sounds/dialogues yahan hain. OFF wala game me nahi bajega. Level chunav se dialogue sirf unhi levels me bajega. “Suno” se preview bajega — OFF ho tab bhi, taaki tum sun ke faisla kar sako.</p>
+                          <p class="voice-note">Saare 100 built-in sounds/dialogues yahan hain. OFF wala game me nahi bajega. Level chunav se dialogue sirf unhi levels me bajega. Naye 50 meme (51–100) apne-apne 100-level hisse (501–600, 601–700, 701–800, 801–900, 901–1000) me hi bajte hain. “Suno” se preview bajega — OFF ho tab bhi, taaki tum sun ke faisla kar sako.</p>
                           <div class="clip-rows" id="clipRows"></div>
                         </div>
                       </section>
 
                       <section class="adm-tab" id="tabMeme">
                         <div class="adm-sec" id="secMemeChange">
-                          <h3>50 Meme Change — 1 se 50 tak apni voice lagao</h3>
-                          <p class="voice-note">Neeche saare <b>50 built-in meme/sound</b> number ke saath hain — naam, character, situation aur level ke saath. Har slot par <b>Suno</b> (abhi wala sound, badla hua ho to tumhari file hi sunegi), <b>Change</b> (phone se apni MP3/WAV file chuno) aur <b>Reset</b> (purana built-in sound wapas) hai. File chunne ke baad pehle uska naam aur duration dikhega — <b>Save</b> dabane par hi badlega; bina Save dabaye kuch save nahi hota. Badli hui file sirf isi device par save rehti hai (IndexedDB) — kisi server par upload nahi hoti.</p>
+                          <h3>100 Meme Change — 1 se 100 tak apni voice lagao</h3>
+                          <p class="voice-note">Neeche saare <b>100 built-in meme/sound</b> number ke saath hain — naam, character, situation aur level ke saath. Slot 1–50 purane wale hi hain (tumhare badle hue waisa ke waise safe hain); slot 51–100 naye original meme hain — har 10 meme ek 100-level hisse ke (51–60 = Level 501–600, 61–70 = 601–700, 71–80 = 701–800, 81–90 = 801–900, 91–100 = 901–1000) aur game me sirf usi hisse me bajte hain. Har slot par <b>Suno</b> (abhi wala sound, badla hua ho to tumhari file hi sunegi), <b>Change</b> (phone se apni MP3/WAV file chuno) aur <b>Reset</b> (purana built-in sound wapas) hai. File chunne ke baad pehle uska naam aur duration dikhega — <b>Save</b> dabane par hi badlega; bina Save dabaye kuch save nahi hota. Badli hui file sirf isi device par save rehti hai (IndexedDB) — kisi server par upload nahi hoti.</p>
                           <p class="voice-note"><b>Duration rule:</b> aam meme <b>1–3 sec</b> ka hona chahiye — 1 sec se chhota ya 3 sec se lamba save nahi hoga, taaki meme game ko suit kare aur game slow na ho. <b>⭐ Level Start Meme</b> wala slot (ReelAudio-40054 style, tumhari apni voice me) iska exception hai: wo <b>har level ke start par ek baar</b> bajta hai aur usme <b>1–10 sec</b> tak ki poori file chalegi. Jab tak tum us slot ko Change nahi karte, abhi wala built-in sound hi bajega — koi bahari clip game me nahi dala gaya hai. Ek meme ek level me <b>ek hi baar</b> bajega, aur ek time par ek hi meme chalega (music apne aap dheema ho jayega).</p>
-                          <p class="voice-note" id="memeChangeCount">Total built-in meme: 50</p>
+                          <p class="voice-note" id="memeChangeCount">Total built-in meme: 100</p>
                           <p class="voice-note" id="memeChangeStatus"></p>
                           <div class="clip-rows" id="memeChangeRows"></div>
                         </div>
@@ -641,10 +676,10 @@
                         <div class="adm-sec" id="secCustom">
                           <h3>Naya Meme Sound — Mere Sound</h3>
                           <div class="adm-field"><label for="csName">Naam</label><input type="text" id="csName" placeholder="Jaise: Mera funny sound" /></div>
-                          <div class="adm-field"><label for="csChar">Character</label><select id="csChar"><option value="hero">Chhupa Bhai (Hero)</option><option value="ramlal">Guard Ramlal</option><option value="bholu">Guard Bholu</option><option value="taklu">Guard Taklu</option><option value="pintu">Guard Pintu</option><option value="chotu">Guard Chotu</option><option value="boss">Boss Kaal Bhai</option><option value="any">Koi bhi character</option></select><label for="csSit">Situation</label><select id="csSit"><option value="hide">Chhupna</option><option value="run">Bhaagna</option><option value="front">Saamne</option><option value="kill">Maarna</option><option value="win">Jeetna</option><option value="alert">Alert</option></select><label for="csRange">Level</label><select id="csRange"><option value="all">Sab level</option><option value="1-10">Level 1–10</option><option value="11-50">Level 11–50</option><option value="51-100">Level 51–100</option><option value="100">Sirf Bade Boss Level (100, 200, …)</option></select></div>
+                          <div class="adm-field"><label for="csChar">Character</label><select id="csChar"><option value="hero">Chhupa Bhai (Hero)</option><option value="ramlal">Guard Ramlal</option><option value="bholu">Guard Bholu</option><option value="taklu">Guard Taklu</option><option value="pintu">Guard Pintu</option><option value="chotu">Guard Chotu</option><option value="boss">Boss Kaal Bhai</option><option value="any">Koi bhi character</option></select><label for="csSit">Situation</label><select id="csSit"><option value="hide">Chhupna</option><option value="run">Bhaagna</option><option value="front">Saamne</option><option value="kill">Maarna</option><option value="win">Jeetna</option><option value="alert">Alert</option></select><label for="csRange">Level</label><select id="csRange"><option value="all">Sab level</option><option value="1-10">Level 1–10</option><option value="11-50">Level 11–50</option><option value="51-100">Level 51–100</option><option value="101-500">Level 101–500</option><option value="501-600">Level 501–600</option><option value="601-700">Level 601–700</option><option value="701-800">Level 701–800</option><option value="801-900">Level 801–900</option><option value="901-1000">Level 901–1000</option><option value="100">Sirf Bade Boss Level (100, 200, …)</option></select></div>
                           <div class="adm-field"><label for="csFile">MP3 / WAV file</label><input type="file" id="csFile" accept="audio/*,.mp3,.wav" /></div>
                           <div class="adm-field"><button class="btn primary" id="btnAddCustom" type="button">Sound Add Karo</button><b id="customCount">Mere sound: 0</b></div>
-                          <p class="voice-note" id="customNote">Add kiya sound sirf isi device par save hota hai (IndexedDB) — koi file kisi server par upload nahi hoti, aur ye built-in 50 sounds me nahi gina jaata.</p>
+                          <p class="voice-note" id="customNote">Add kiya sound sirf isi device par save hota hai (IndexedDB) — koi file kisi server par upload nahi hoti, aur ye built-in 100 sounds me nahi gina jaata.</p>
                           <div class="clip-rows" id="customRows"></div>
                         </div>
                       </section>
@@ -652,7 +687,7 @@
                       <section class="adm-tab" id="tabBackup">
                         <div class="admin-card">
                           <h3>Settings Backup — Export / Import</h3>
-                          <p class="voice-note">Export se ek backup file (JSON) download hogi — usme game progress, stars, saari Admin settings, admin email, badle hue 50 meme aur Mere Sound sab honge. <b>PIN backup me nahi jaata</b> — naye device par PIN dobara set karna hoga. Import se wahi backup is device par wapas lag jayega (abhi wala data usse badal jayega).</p>
+                          <p class="voice-note">Export se ek backup file (JSON) download hogi — usme game progress, stars, saari Admin settings, admin email, badle hue 100 meme aur Mere Sound sab honge. <b>PIN backup me nahi jaata</b> — naye device par PIN dobara set karna hoga. Import se wahi backup is device par wapas lag jayega (abhi wala data usse badal jayega).</p>
                           <div class="row" style="justify-content:flex-start">
                             <button class="btn primary big-touch" id="btnExportBackup" type="button">⬇ Backup Export Karo</button>
                             <button class="btn big-touch" id="btnImportBackup" type="button">⬆ Backup Import Karo</button>
@@ -704,16 +739,16 @@
                 <p>Raste ke <b>gems bonus</b> hain — saare gems aur tez finish par zyada stars milte hain. Har jeet par <b>coins</b> milte hain; coins jama karke Chhupa Bhai ki <b>nayi dress aur topi unlock</b> hoti hai (Dress button se badlo). Mission bhi badalte hain — kabhi saare gems, kabhi bina alert hue (Ghost) jeetna hota hai. Progress aur settings <b>apne aap save</b> hoti hain.</p>
               </div>
             </div>
-            <div class="zone-strip" aria-label="500 level ke hisse">
-              <span>1–100 · 10 Maidan</span><span>101–200 · Naya Sheher ⚡</span><span>201–300 · Shield · Chaabi · Laser 🛡️🔑</span><span>301–400 · Andhera + Light Switch 💡</span><span>401–500 · Sab Twist Mix</span><span>Har 50 Level · Mini-Boss</span><span class="hot">Har 100 Level · Bada Boss 👑</span>
+            <div class="zone-strip" aria-label="1000 level ke hisse">
+              <span>1–100 · 10 Maidan</span><span>101–200 · Naya Sheher ⚡</span><span>201–300 · Shield · Chaabi · Laser 🛡️🔑</span><span>301–400 · Andhera + Light Switch 💡</span><span>401–500 · Sab Twist Mix</span><span>501–600 · Safar ✈️</span><span>601–700 · Samundar 🌊</span><span>701–800 · Pahad-Jungle ⛰️</span><span>801–900 · Registan-Barf Mix ❄️</span><span>901–1000 · Maha Kaal Final 👑</span><span>Har 50 Level · Mini-Boss</span><span class="hot">Har 100 Level · Bada Boss 👑</span>
             </div>
-            <p class="g-foot">Har 10 level par naya bada maidan (kul 50) aur naya twist: tez guard, shield guard (2 vaar), chaabi-darwaza, laser gate aur andhere me light switch. Maidan bada hai aur chhupne wale box/deewarein zyada hain. Guards ke behaviour bhi alag hain — koi tez, koi door tak dekhta hai (🦅), koi jaldi shak karta hai (😬). Har 50 level par Mini-Boss (2 vaar), har 100 level par Bada Boss Kaal Bhai (3–5 vaar) — 401–500 me sab twist ek saath, sabse kathin.</p>
+            <p class="g-foot">Har 10 level par naya bada maidan (kul 100) aur naya twist: tez guard, shield guard (2 vaar), chaabi-darwaza, laser gate aur andhere me light switch. Maidan bada hai aur chhupne wale box/deewarein zyada hain. Guards ke behaviour bhi alag hain — koi tez, koi door tak dekhta hai (🦅), koi jaldi shak karta hai (😬). Har 50 level par Mini-Boss (2 vaar), har 100 level par Bada Boss Kaal Bhai (3–6 vaar) — 501–1000 me safar, samundar, pahad, registan aur Maha Kaal ke naye maidan, har 100 level par 10 naye meme sound ke saath, sabse kathin chunauti aakhir me.</p>
           </section>
         </div>
 
         <aside class="panel" aria-label="Meme audio system">
           <h2>Meme Audio <span>System</span></h2>
-          <p class="sub">Sahi time par sahi funny sound — jeet par celebration, pakde jaane par funny reaction, kill par comedy sting. Ek hi sound baar-baar nahi bajta. Har character ki apni awaaz aur lines hain — Chhupa Bhai, saare bodyguard aur Boss Kaal Bhai (Level 100). Neeche har category ko <b>Test</b> karke suno, <b>ON/OFF</b> apne hisaab se rakho.</p>
+          <p class="sub">Sahi time par sahi funny sound — jeet par celebration, pakde jaane par funny reaction, kill par comedy sting. Ek hi sound baar-baar nahi bajta. Kul <b>100 meme sound</b> hain — Level 501–1000 ke har 100-level hisse me 10 naye meme usi hisse me bajte hain. Har character ki apni awaaz aur lines hain — Chhupa Bhai, saare bodyguard aur Boss Kaal Bhai (har 100 level par). Neeche har category ko <b>Test</b> karke suno, <b>ON/OFF</b> apne hisaab se rakho.</p>
 
           <div class="ctl-row">
             <b id="totalSounds">Total sounds: —</b>
@@ -841,7 +876,74 @@
       { id: "boss4", cat: "boss", char: "boss", sit: "defeat", name: "Boss — Haar",   type: "womp", line: "Nahi! Kaal Bhai ko hara diya tune!" },
       /* Gameplay utility sounds (engine category, not meme) */
       { id: "uti1", cat: "reels", name: "Stealth Whoosh",          type: "whoosh", quiet: true },
-      { id: "uti2", cat: "surprise", name: "Gem Ding",             type: "coin" }
+      { id: "uti2", cat: "surprise", name: "Gem Ding",             type: "coin" },
+      /* ==========================================================
+         NAYE 50 MEME (slot 51–100) — 100% original synth sounds aur
+         apni likhi hui Hinglish lines; koi uploaded/copyrighted
+         clip nahi. Har 100-level hisse ke 10 naye meme sirf usi
+         hisse me bajte hain (band field; clipPlayable check karta
+         hai) — isliye awaaz repeat nahi lagti:
+         51–60 = Level 501–600 (Safar), 61–70 = 601–700 (Samundar),
+         71–80 = 701–800 (Pahad-Jungle), 81–90 = 801–900
+         (Registan-Barf), 91–100 = 901–1000 (Maha Kaal).
+         Ek meme ek level me ek hi baar bajta hai (playedThisLevel
+         rule in par bhi lagta hai); slot 4 Entry Dhamaka signature
+         exception waise ka waisa hai. */
+      /* ---- 51–60 : Level 501–600 Safar ---- */
+      { id: "m51", cat: "detective", band: [501, 600], sit: "spotted", name: "Safar Gadbad Sting",   type: "sting", notes: [233, 220, 233], line: "Safar me kuch to gadbad hai!" },
+      { id: "m52", cat: "bollywood", band: [501, 600], sit: "start",   name: "Safar Entry Dhamaka",  type: "fanfare", notes: [440, 440, 554, 659], line: "Safar shuru, dhamaka pakka!" },
+      { id: "m53", cat: "reels",     band: [501, 600], sit: "kill",    name: "Platform Pop",         type: "pop" },
+      { id: "m54", cat: "comedy",    band: [501, 600], sit: "kill",    name: "Ticket Kata Vaar",     type: "pop", line: "Ticket kata, guard gaya!" },
+      { id: "m55", cat: "comedy",    band: [501, 600], sit: "kill",    name: "Dhaba Hansi",          type: "laugh" },
+      { id: "m56", cat: "surprise",  band: [501, 600], sit: "spotted", name: "Horn Boing",           type: "boing" },
+      { id: "m57", cat: "reaction",  band: [501, 600], sit: "caught",  name: "Safar Fail Womp",      type: "womp", line: "Arre! Safar me pakde gaye!" },
+      { id: "m58", cat: "celebrat",  band: [501, 600], sit: "win",     name: "Manzil Confetti",      type: "confetti", line: "Manzil mil gayi, kya baat!" },
+      { id: "m59", cat: "victory",   band: [501, 600], sit: "win",     name: "Safar Jeet Fanfare",   type: "fanfare", notes: [554, 659, 831, 1108], line: "Safar jeet liya bhai!" },
+      { id: "m60", cat: "celebrat",  band: [501, 600], sit: "win",     name: "Signal Jingle",        type: "jingle" },
+      /* ---- 61–70 : Level 601–700 Samundar ---- */
+      { id: "m61", cat: "detective", band: [601, 700], sit: "spotted", name: "Lehar Sting",          type: "sting", notes: [247, 233, 247], line: "Lehron me kuch chhupa hai!" },
+      { id: "m62", cat: "bollywood", band: [601, 700], sit: "start",   name: "Samundar Drum",        type: "drum", line: "Samundar me dhamaka hoga!" },
+      { id: "m63", cat: "reels",     band: [601, 700], sit: "kill",    name: "Jahaz Scratch",        type: "scratch" },
+      { id: "m64", cat: "comedy",    band: [601, 700], sit: "kill",    name: "Machhli Vaar",         type: "pop", line: "Machhli phansi, guard gaya!" },
+      { id: "m65", cat: "comedy",    band: [601, 700], sit: "kill",    name: "Kinara Taunt Seeti",   type: "whistleTaunt", line: "Samundar se dar gaya kya?" },
+      { id: "m66", cat: "surprise",  band: [601, 700], sit: "spotted", name: "Seep Boing",           type: "boing" },
+      { id: "m67", cat: "reaction",  band: [601, 700], sit: "caught",  name: "Doobta Slide",         type: "slideDown", line: "Pakde gaye! Lehar le gayi!" },
+      { id: "m68", cat: "celebrat",  band: [601, 700], sit: "win",     name: "Moti Confetti",        type: "confetti", line: "Moti mila, samundar jeeta!" },
+      { id: "m69", cat: "victory",   band: [601, 700], sit: "win",     name: "Samundar Jeet",        type: "fanfare", notes: [587, 698, 880, 1174], line: "Samundar paar, jeet pakki!" },
+      { id: "m70", cat: "celebrat",  band: [601, 700], sit: "win",     name: "Lehar Seeti",          type: "slideUp", line: "Lehron par raaj mera!" },
+      /* ---- 71–80 : Level 701–800 Pahad-Jungle ---- */
+      { id: "m71", cat: "detective", band: [701, 800], sit: "spotted", name: "Gufa Sting",           type: "sting", notes: [262, 247, 262], line: "Gufa me koi chhupa hai!" },
+      { id: "m72", cat: "bollywood", band: [701, 800], sit: "start",   name: "Pahad Entry",          type: "fanfare", notes: [466, 466, 587, 698], line: "Pahad chadh gaya bhai!" },
+      { id: "m73", cat: "reels",     band: [701, 800], sit: "kill",    name: "Jharna Pop",           type: "pop" },
+      { id: "m74", cat: "comedy",    band: [701, 800], sit: "kill",    name: "Baans Vaar",           type: "pop", line: "Baans phata, guard gaya!" },
+      { id: "m75", cat: "comedy",    band: [701, 800], sit: "kill",    name: "Jungle Hansi",         type: "laugh" },
+      { id: "m76", cat: "surprise",  band: [701, 800], sit: "spotted", name: "Goonj Sting",          type: "sting", notes: [698, 659, 698] },
+      { id: "m77", cat: "reaction",  band: [701, 800], sit: "caught",  name: "Phislan Fail",         type: "slideDown", fast: true, line: "Phisal gaye! Pakde gaye!" },
+      { id: "m78", cat: "celebrat",  band: [701, 800], sit: "win",     name: "Choti Confetti",       type: "confetti", line: "Choti par pahunch gaya!" },
+      { id: "m79", cat: "victory",   band: [701, 800], sit: "win",     name: "Pahad Jeet Fanfare",   type: "fanfare", notes: [622, 740, 932, 1244], line: "Pahad jeet liya, kya baat!" },
+      { id: "m80", cat: "celebrat",  band: [701, 800], sit: "win",     name: "Gufa Jingle",          type: "jingle" },
+      /* ---- 81–90 : Level 801–900 Registan-Barf ---- */
+      { id: "m81", cat: "detective", band: [801, 900], sit: "spotted", name: "Ret Sting",            type: "sting", notes: [277, 262, 277], line: "Ret me pairon ke nishan!" },
+      { id: "m82", cat: "bollywood", band: [801, 900], sit: "start",   name: "Toofan Drum",          type: "drum", line: "Toofan aaya, dhamaka hoga!" },
+      { id: "m83", cat: "reels",     band: [801, 900], sit: "kill",    name: "Barf Scratch",         type: "scratch" },
+      { id: "m84", cat: "comedy",    band: [801, 900], sit: "kill",    name: "Oont Vaar",            type: "pop", line: "Oont bhadka, guard gaya!" },
+      { id: "m85", cat: "comedy",    band: [801, 900], sit: "kill",    name: "Thithur Taunt",        type: "whistleTaunt", line: "Thand me kamp gaya kya?" },
+      { id: "m86", cat: "surprise",  band: [801, 900], sit: "spotted", name: "Barf Boing",           type: "boing" },
+      { id: "m87", cat: "reaction",  band: [801, 900], sit: "caught",  name: "Jamta Womp",           type: "womp", line: "Jam gaye! Pakde gaye bhai!" },
+      { id: "m88", cat: "celebrat",  band: [801, 900], sit: "win",     name: "Ret Confetti",         type: "confetti", line: "Registan paar kar liya!" },
+      { id: "m89", cat: "victory",   band: [801, 900], sit: "win",     name: "Toofan Jeet",          type: "fanfare", notes: [659, 784, 988, 1318], line: "Toofan jeeta, raja bana!" },
+      { id: "m90", cat: "celebrat",  band: [801, 900], sit: "win",     name: "Barf Seeti",           type: "slideUp", line: "Barf par bhi style mera!" },
+      /* ---- 91–100 : Level 901–1000 Maha Kaal ---- */
+      { id: "m91", cat: "detective", band: [901, 1000], sit: "spotted", name: "Maha Kaal Sting",     type: "sting", notes: [139, 131, 139, 92], line: "Maha Kaal ki nazar pad gayi!" },
+      { id: "m92", cat: "bollywood", band: [901, 1000], sit: "start",   name: "Final Entry Dhamaka", type: "fanfare", notes: [494, 494, 622, 740], line: "Final adda! Entry dhamakedaar!" },
+      { id: "m93", cat: "reels",     band: [901, 1000], sit: "kill",    name: "Final Scratch",       type: "scratch" },
+      { id: "m94", cat: "comedy",    band: [901, 1000], sit: "kill",    name: "Aakhri Vaar",         type: "pop", line: "Aakhri vaar, kaam tamam!" },
+      { id: "m95", cat: "comedy",    band: [901, 1000], sit: "kill",    name: "Kaal Hansi",          type: "laugh", line: "Kaal bhi hans pada!" },
+      { id: "m96", cat: "surprise",  band: [901, 1000], sit: "spotted", name: "Maut Shock Sting",    type: "sting", notes: [740, 698, 740] },
+      { id: "m97", cat: "reaction",  band: [901, 1000], sit: "caught",  name: "Final Fail Womp",     type: "womp", line: "Final me pakde gaye! Oho!" },
+      { id: "m98", cat: "celebrat",  band: [901, 1000], sit: "win",     name: "Maha Confetti",       type: "confetti", line: "Maha jeet! Taaj mera hai!" },
+      { id: "m99", cat: "victory",   band: [901, 1000], sit: "win",     name: "Maha Jeet Fanfare",   type: "fanfare", notes: [698, 831, 1046, 1396], line: "Hazaar level ka raja main!" },
+      { id: "m100", cat: "celebrat", band: [901, 1000], sit: "win",     name: "Hazaar Jingle",       type: "jingle", line: "Hazaar level, ek hi raja!" }
     ];
     const TRIGGERS = {
       start:      ["detective", "bollywood"],
@@ -869,7 +971,7 @@
       on: true, voiceOn: true, volume: 0.8,
       mutedCats: {},
       dialogueVol: 1,
-      replacements: {},    // 50 Meme Change: clipId -> user ki apni file (IndexedDB se)
+      replacements: {},    // 100 Meme Change: clipId -> user ki apni file (IndexedDB se)
       playedThisLevel: new Set(), // ek level me ek meme ek hi baar
       dialoguePlayingUntil: 0,    // is time tak music duck rahega
       currentSrc: null, currentFileAudio: null,
@@ -940,7 +1042,7 @@
         // is rule se bahar hai aur level ka chance bhi nahi khaata.
         const exempt = clip.id === "uti1" || clip.id === "uti2";
         if (!force && !exempt && this.playedThisLevel && this.playedThisLevel.has(clip.id)) return false;
-        // 50 Meme Change: is slot ki file user ne badli hai to wahi
+        // 100 Meme Change: is slot ki file user ne badli hai to wahi
         // bajegi — synth/TTS nahi. ON/OFF, level range aur dialogue
         // volume upar clipPlayable + neeche gain se respect hote hain.
         const rep = this.replacements ? this.replacements[clip.id] : null;
@@ -1162,7 +1264,70 @@
       { name: "Toofani Adda", sub: "Tez + shield + laser + camera — toofan", floorA: "#1e2c33", floorB: "#19262c", wall: "#3d5866", wallTop: "#567687", accent: "#8ad4f0", dark: false, twists: ["fast", "shield", "laser", "camera"] },
       { name: "Aakhri Adda", sub: "SAB twist ek saath + andhera — sabse aakhri chunauti", floorA: "#150f20", floorB: "#110b19", wall: "#443257", wallTop: "#5d4675", accent: "#ff5147", dark: true, twists: ["camera", "fast", "shield", "door", "laser", "lights"] }
     ];
-    const ZONES_ALL = ZONES.concat(ZONES_EXTRA);
+    /* Level 501–1000 ke 50 aur maidan — 5 naye hisse:
+       501–600 Safar, 601–700 Samundar, 701–800 Pahad-Jungle,
+       801–900 Registan-Barf Mix, 901–1000 Maha Kaal Final.
+       Difficulty dheere-dheere badhti hai: shuru ke hisso me
+       1–2 twist, aakhri hisso me 4–5 twist + andhera ek saath.
+       (Camera twist yahan bhi nahi hai — blue camera hata hua hai.) */
+    const ZONES_1000 = [
+      /* ---- 501–600 : Safar ---- */
+      { name: "Airport Adda", sub: "Safar ki shuruaat — tez guard runway par", floorA: "#1d2733", floorB: "#19222d", wall: "#3a4c63", wallTop: "#526b8a", accent: "#7fd4ff", dark: false, twists: ["fast"] },
+      { name: "Highway Dhaba", sub: "Shield guard dhabe ki rakhwali me", floorA: "#2a2214", floorB: "#231c11", wall: "#574628", wallTop: "#786237", accent: "#f0c94e", dark: false, twists: ["shield"] },
+      { name: "Railway Platform", sub: "Laser gate platform par — timing seekho", floorA: "#23262b", floorB: "#1e2024", wall: "#454a54", wallTop: "#606873", accent: "#ff5c5c", dark: false, twists: ["laser"] },
+      { name: "Truck Adda", sub: "Tez + shield guard — truckon ka jaal", floorA: "#26221a", floorB: "#201d16", wall: "#54492f", wallTop: "#72623f", accent: "#e0a83e", dark: false, twists: ["fast", "shield"] },
+      { name: "Hill Station", sub: "Chaabi wala guard, band cottage darwaza", floorA: "#1c2b1e", floorB: "#172418", wall: "#38543a", wallTop: "#4c734f", accent: "#b7e07a", dark: false, twists: ["door"] },
+      { name: "Toll Plaza", sub: "Shield guard + laser — toll par rukna mana", floorA: "#1d2430", floorB: "#181f29", wall: "#3a465c", wallTop: "#526480", accent: "#ffd166", dark: false, twists: ["shield", "laser"] },
+      { name: "Petrol Pump", sub: "Tez guard + laser — pump par khatra", floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#ff8a5c", dark: false, twists: ["fast", "laser"] },
+      { name: "Flyover Chowk", sub: "Chaabi-darwaza + laser — flyover ke neeche", floorA: "#1e2c33", floorB: "#19262c", wall: "#3d5866", wallTop: "#567687", accent: "#8ad4f0", dark: false, twists: ["door", "laser"] },
+      { name: "Raat Highway", sub: "Andhera + tez guard — highway ki raat", floorA: "#10151d", floorB: "#0d1218", wall: "#2a3646", wallTop: "#3f5269", accent: "#ffd166", dark: true, twists: ["lights", "fast"] },
+      { name: "Captain Ka Adda", sub: "Tez + shield + laser — Bada Boss ka safar-adda", floorA: "#1a1426", floorB: "#150f20", wall: "#443257", wallTop: "#5d4675", accent: "#ff8a5c", dark: false, twists: ["fast", "shield", "laser"] },
+      /* ---- 601–700 : Samundar ---- */
+      { name: "Samundar Kinara", sub: "Shield guard kinare ki rakhwali me", floorA: "#1e2c33", floorB: "#19262c", wall: "#3d5866", wallTop: "#567687", accent: "#8ad4f0", dark: false, twists: ["shield"] },
+      { name: "Machhli Bazaar", sub: "Tez guard bazaar ki bheed me", floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#ffb35c", dark: false, twists: ["fast"] },
+      { name: "Jahaz Ghat", sub: "Chaabi wala guard, band godam darwaza", floorA: "#22271c", floorB: "#1d2118", wall: "#4a5238", wallTop: "#66704d", accent: "#cfe07a", dark: false, twists: ["door"] },
+      { name: "Lighthouse", sub: "Laser ki roshni — timing se paar karo", floorA: "#243038", floorB: "#1e2a31", wall: "#43586a", wallTop: "#5e7a94", accent: "#aee6ff", dark: false, twists: ["laser"] },
+      { name: "Retila Kila", sub: "Shield + chaabi — ret ke kile ka jaal", floorA: "#2a2214", floorB: "#231c11", wall: "#574628", wallTop: "#786237", accent: "#f0c94e", dark: false, twists: ["shield", "door"] },
+      { name: "Nariyal Bagh", sub: "Tez guard + chaabi — pedon ke beech", floorA: "#16281c", floorB: "#12231a", wall: "#2c4a34", wallTop: "#3d6647", accent: "#7fc46a", dark: false, twists: ["fast", "door"] },
+      { name: "Tufan Kinara", sub: "Andhera + laser — toofan ki raat", floorA: "#12161d", floorB: "#0f1319", wall: "#2a3442", wallTop: "#3e4f63", accent: "#ff5c5c", dark: true, twists: ["lights", "laser"] },
+      { name: "Moti Mahal", sub: "Shield + laser — motiyon ke mahal ka jaal", floorA: "#2b1f2e", floorB: "#241a27", wall: "#553d5e", wallTop: "#73547f", accent: "#e6a8ff", dark: false, twists: ["shield", "laser"] },
+      { name: "Kaala Samundar", sub: "Andhera + shield — kaale samundar ka khatra", floorA: "#0f1c12", floorB: "#0c1710", wall: "#274430", wallTop: "#396145", accent: "#7ae0c8", dark: true, twists: ["lights", "shield"] },
+      { name: "Samundar Raja Adda", sub: "Shield + chaabi + laser — Bada Boss ka darbar", floorA: "#1f2a2a", floorB: "#1a2323", wall: "#3c5450", wallTop: "#54726c", accent: "#7ae0c8", dark: false, twists: ["shield", "door", "laser"] },
+      /* ---- 701–800 : Pahad-Jungle ---- */
+      { name: "Pahadi Rasta", sub: "Tez guard tang pahadi raste par", floorA: "#26221e", floorB: "#201d1a", wall: "#54483c", wallTop: "#726355", accent: "#e0b48a", dark: false, twists: ["fast"] },
+      { name: "Haathi Camp", sub: "Shield guard camp ki rakhwali me", floorA: "#1c2b1e", floorB: "#172418", wall: "#38543a", wallTop: "#4c734f", accent: "#b7e07a", dark: false, twists: ["shield"] },
+      { name: "Jharna Kinara", sub: "Laser gate jharne ke paas", floorA: "#1d2b2b", floorB: "#182424", wall: "#33524e", wallTop: "#48726b", accent: "#4fe0c0", dark: false, twists: ["laser"] },
+      { name: "Baans Jungle", sub: "Tez + shield — baans ke ghane jungle me", floorA: "#16281c", floorB: "#12231a", wall: "#2c4a34", wallTop: "#3d6647", accent: "#7fc46a", dark: false, twists: ["fast", "shield"] },
+      { name: "Purana Mandir", sub: "Chaabi + laser — mandir ka purana jaal", floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#e07840", dark: false, twists: ["door", "laser"] },
+      { name: "Koyla Khadan", sub: "Shield + chaabi — khadan ke andhere kone", floorA: "#17140f", floorB: "#131109", wall: "#3d3626", wallTop: "#574d36", accent: "#e0a83e", dark: false, twists: ["shield", "door"] },
+      { name: "Andheri Gufa", sub: "Poora andhera — light switch hi sahara", floorA: "#121418", floorB: "#0f1114", wall: "#2e3238", wallTop: "#484e57", accent: "#ffd166", dark: true, twists: ["lights"] },
+      { name: "Pahad Choti", sub: "Andhera + tez guard — choti ki thand", floorA: "#10151d", floorB: "#0d1218", wall: "#2a3646", wallTop: "#3f5269", accent: "#bfe6ff", dark: true, twists: ["lights", "fast"] },
+      { name: "Zehrila Jungle", sub: "Tez + shield + chaabi — zehrila jaal", floorA: "#0f1c12", floorB: "#0c1710", wall: "#274430", wallTop: "#396145", accent: "#a8e0b0", dark: false, twists: ["fast", "shield", "door"] },
+      { name: "Pahad Raja Adda", sub: "Shield + chaabi + laser — Bada Boss ki choti", floorA: "#2e1f22", floorB: "#261a1d", wall: "#57383d", wallTop: "#755057", accent: "#e08a7a", dark: false, twists: ["shield", "door", "laser"] },
+      /* ---- 801–900 : Registan-Barf Mix ---- */
+      { name: "Registan Chowk", sub: "Tez guard + laser — ret ka chowk", floorA: "#2a2214", floorB: "#231c11", wall: "#574628", wallTop: "#786237", accent: "#f0c94e", dark: false, twists: ["fast", "laser"] },
+      { name: "Oont Adda", sub: "Shield guard oonton ke adda par", floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#ffb35c", dark: false, twists: ["shield"] },
+      { name: "Barf Pahad", sub: "Andhera + shield — barf ki thand", floorA: "#141a20", floorB: "#11161b", wall: "#2e3a46", wallTop: "#44586c", accent: "#bfe6ff", dark: true, twists: ["lights", "shield"] },
+      { name: "Garam Surang", sub: "Chaabi + laser — garam surang ka rasta", floorA: "#241a20", floorB: "#1e151a", wall: "#4e3642", wallTop: "#6b4c5b", accent: "#f08ab0", dark: false, twists: ["door", "laser"] },
+      { name: "Ret Tufan", sub: "Tez + shield — ret ke toofan me", floorA: "#26221a", floorB: "#201d16", wall: "#54492f", wallTop: "#72623f", accent: "#ff8a5c", dark: false, twists: ["fast", "shield"] },
+      { name: "Thanda Godown", sub: "Andhera + chaabi — thande godown ka darwaza", floorA: "#12161d", floorB: "#0f1319", wall: "#2a3442", wallTop: "#3e4f63", accent: "#8fd0ff", dark: true, twists: ["lights", "door"] },
+      { name: "Aag Wala Kila", sub: "Shield + laser — aag wale kile ka jaal", floorA: "#2e1f22", floorB: "#261a1d", wall: "#57383d", wallTop: "#755057", accent: "#ff5c5c", dark: false, twists: ["shield", "laser"] },
+      { name: "Barf Surang", sub: "Andhera + laser + tez — barf surang", floorA: "#10151d", floorB: "#0d1218", wall: "#2a3646", wallTop: "#3f5269", accent: "#aee6ff", dark: true, twists: ["lights", "laser", "fast"] },
+      { name: "Maut Chowk", sub: "Tez + shield + chaabi — maut ka chowk", floorA: "#1a1216", floorB: "#150e12", wall: "#40262e", wallTop: "#59363f", accent: "#e08a7a", dark: false, twists: ["fast", "shield", "door"] },
+      { name: "Kaal Registan", sub: "Shield + chaabi + laser + tez — Bada Boss ka registan", floorA: "#2b2118", floorB: "#241b13", wall: "#5a4630", wallTop: "#77603f", accent: "#e07840", dark: false, twists: ["shield", "door", "laser", "fast"] },
+      /* ---- 901–1000 : Maha Kaal Final ---- */
+      { name: "Kaal Darwaza", sub: "Tez + shield — Maha Kaal ka pehla darwaza", floorA: "#1a1426", floorB: "#150f20", wall: "#443257", wallTop: "#5d4675", accent: "#ff8a5c", dark: false, twists: ["fast", "shield"] },
+      { name: "Andher Nagri", sub: "Andhera + tez — nagri me roshni hi jeet", floorA: "#120e1a", floorB: "#0f0b15", wall: "#352650", wallTop: "#4c3870", accent: "#ffd166", dark: true, twists: ["lights", "fast"] },
+      { name: "Laser Nagri", sub: "Laser + shield — nagri bhar laser jaal", floorA: "#1d2430", floorB: "#181f29", wall: "#3a465c", wallTop: "#526480", accent: "#ff5c5c", dark: false, twists: ["laser", "shield"] },
+      { name: "Toofan Mahal", sub: "Tez + shield + laser — mahal me toofan", floorA: "#2b1f2e", floorB: "#241a27", wall: "#553d5e", wallTop: "#73547f", accent: "#e6a8ff", dark: false, twists: ["fast", "shield", "laser"] },
+      { name: "Kaal Godown", sub: "Shield + chaabi + laser — kaal ka godown", floorA: "#1b2536", floorB: "#182130", wall: "#33465f", wallTop: "#46597a", accent: "#f0c94e", dark: false, twists: ["shield", "door", "laser"] },
+      { name: "Aakhri Flyover", sub: "Tez + chaabi + laser — aakhri flyover", floorA: "#1e2c33", floorB: "#19262c", wall: "#3d5866", wallTop: "#567687", accent: "#8ad4f0", dark: false, twists: ["fast", "door", "laser"] },
+      { name: "Andhera Mahal", sub: "Andhera + shield + chaabi — mahal ka andhera", floorA: "#1a1216", floorB: "#150e12", wall: "#40262e", wallTop: "#59363f", accent: "#e08a7a", dark: true, twists: ["lights", "shield", "door"] },
+      { name: "Boss Mahal Final", sub: "Shield + chaabi + laser — mahal ka aakhri jaal", floorA: "#2a2135", floorB: "#241c2e", wall: "#4a3a5e", wallTop: "#63507c", accent: "#ff7ac0", dark: false, twists: ["shield", "door", "laser"] },
+      { name: "Maha Toofan", sub: "Tez + shield + laser + chaabi — maha toofan", floorA: "#1e2c33", floorB: "#19262c", wall: "#3d5866", wallTop: "#567687", accent: "#8ad4f0", dark: false, twists: ["fast", "shield", "laser", "door"] },
+      { name: "Maha Kaal Adda", sub: "SAB twist + andhera — hazaar level ka aakhri adda", floorA: "#150f20", floorB: "#110b19", wall: "#443257", wallTop: "#5d4675", accent: "#ff5147", dark: true, twists: ["fast", "shield", "door", "laser", "lights"] }
+    ];
+    const ZONES_ALL = ZONES.concat(ZONES_EXTRA, ZONES_1000);
     /* ============================================================
        BLUE CAMERA HATA DIYA — user ki demand par camera twist poori
        tarah band hai: kisi zone me na upar wala neela camera lagega,
@@ -1234,7 +1399,9 @@
       { name: "Lal Jacket Style",            at: 2000, cap: "#141a21", jacket: "#8f1a10", light: "#c23325" },
       { name: "Morcha Green Style",          at: 5000, cap: "#3d6647", jacket: "#274435", light: "#3d6647" },
       { name: "Sunehra Raja Style",          at: 10000, cap: "#f5a301", jacket: "#443257", light: "#5d4675" },
-      { name: "Diamond Boss Style",          at: 18000, cap: "#bfe6ff", jacket: "#1d2b3a", light: "#3d6a94" }
+      { name: "Diamond Boss Style",          at: 18000, cap: "#bfe6ff", jacket: "#1d2b3a", light: "#3d6a94" },
+      { name: "Samundar Raja Style",         at: 32000, cap: "#0e7a68", jacket: "#123c5e", light: "#2f7fc4" },
+      { name: "Maha Kaal Style",             at: 55000, cap: "#2a1052", jacket: "#241033", light: "#7a2fd0" }
     ];
     const cv = document.getElementById("game");
     const ctx2 = cv.getContext("2d");
@@ -1262,7 +1429,7 @@
         const walls = [];
         const grid = [];
         for (let y = 0; y < GR; y++) { const row = []; for (let x = 0; x < GC; x++) row.push(x === 0 || y === 0 || x === GC - 1 || y === GR - 1 ? 1 : 0); grid.push(row); }
-        const nBlocks = 8 + Math.floor(rnd() * 4) + Math.min(4, Math.floor(n / 30)) + (n >= 301 ? 2 : 0);
+        const nBlocks = 8 + Math.floor(rnd() * 4) + Math.min(4, Math.floor(n / 30)) + (n >= 301 ? 2 : 0) + (n >= 501 ? 1 : 0) + (n >= 801 ? 1 : 0);
         for (let b = 0; b < nBlocks; b++) {
           const horiz = rnd() < 0.5;
           const len = 1 + Math.floor(rnd() * 3);
@@ -1368,13 +1535,16 @@
         ]
       }
     ];
-    /* Level 4–500: seeded generation — wahi level har baar waisa hi.
+    /* Level 4–1000: seeded generation — wahi level har baar waisa hi.
        Har 50 par Mini-Boss (2 vaar), har 100 par Bada Boss Kaal Bhai
-       (3–5 vaar, level ke saath sakht) + 4 bodyguard. */
-    for (let n = 4; n <= 500; n++) {
+       (Level 100–500 par 3–5 vaar, 600–1000 par 6 vaar) + 4 bodyguard.
+       Generator ki guarantee har level par: saare free cells spawn se
+       connected (sab reachable) aur guard spawn player se >= 4.5 tile
+       door — isliye 1000 tak har level solvable aur spawn-safe hai. */
+    for (let n = 4; n <= 1000; n++) {
       const gl = genLevelData(n);
       const isBig = gl.bossKind === "big", isMini = gl.bossKind === "mini";
-      const bHp = isBig ? 3 + Math.min(2, Math.floor(n / 100) - 1) : (isMini ? 2 : 0);
+      const bHp = isBig ? (n <= 500 ? 3 + Math.min(2, Math.floor(n / 100) - 1) : 6) : (isMini ? 2 : 0);
       LEVELS.push({
         name: isBig ? "Level " + n + " — Bada Boss Kaal Bhai" : isMini ? "Level " + n + " — Mini Boss" : "Level " + n + " — " + zoneForLevel(n).name,
         brief: isBig
@@ -1522,6 +1692,12 @@
         case "1-10": return n <= 10;
         case "11-50": return n >= 11 && n <= 50;
         case "51-100": return n >= 51 && n <= 100;
+        case "101-500": return n >= 101 && n <= 500;
+        case "501-600": return n >= 501 && n <= 600;
+        case "601-700": return n >= 601 && n <= 700;
+        case "701-800": return n >= 701 && n <= 800;
+        case "801-900": return n >= 801 && n <= 900;
+        case "901-1000": return n >= 901 && n <= 1000;
         case "100": return n % 100 === 0;
         default: return true;
       }
@@ -1529,6 +1705,13 @@
     function clipPlayable(clip) {
       if (!clip) return false;
       if (SETTINGS.disabled.indexOf(clip.id) >= 0) return false;
+      // Naye meme (51–100) sirf apne 100-level hisse me bajte hain —
+      // band field wahi hisse ki range hai. Admin preview (force)
+      // isse bahar hai, isliye Admin me har meme kabhi bhi sun sakte ho.
+      if (clip.band) {
+        const n = G.levelIdx + 1;
+        if (n < clip.band[0] || n > clip.band[1]) return false;
+      }
       return rangeOk(SETTINGS.ranges[clip.id]);
     }
 
@@ -1636,7 +1819,7 @@
           charId: GUARD_DEFS[lk].charId,
           name: GUARD_DEFS[lk].name,
           bubble: null, lineAt: {}, invulnT: 0,
-          x: tileC(gd.spawn[0]), y: tileC(gd.spawn[1]), r: 15, speed: 74 + Math.min(16, Math.floor((idx + 1) / 50) * 2), hp: 1,
+          x: tileC(gd.spawn[0]), y: tileC(gd.spawn[1]), r: 15, speed: 74 + ((idx + 1) <= 500 ? Math.min(16, Math.floor((idx + 1) / 50) * 2) : 16 + Math.min(14, Math.floor(((idx + 1) - 500) / 50) * 2)), hp: 1,
           fast: false, shield: false, hasKey: false, discovered: false,
           trait: null, visionMul: 1, reactMul: 1,
           waypoints: gd.waypoints, wp: 0, path: [], pauseT: 0, scanBase: 0,
@@ -1655,7 +1838,7 @@
           isBoss: true, look: 5, charId: "boss", name: L.bossName || "Boss Kaal Bhai",
           hp: bHp, maxHp: bHp, angerPlayed: false, bubble: null, lineAt: {}, invulnT: 0,
           trait: null, visionMul: 1, reactMul: 1,
-          x: tileC(L.boss[0]), y: tileC(L.boss[1]), r: 22, speed: 92 + Math.min(20, Math.floor((idx + 1) / 40)),
+          x: tileC(L.boss[0]), y: tileC(L.boss[1]), r: 22, speed: 92 + ((idx + 1) <= 500 ? Math.min(20, Math.floor((idx + 1) / 40)) : 20 + Math.min(10, Math.floor(((idx + 1) - 500) / 50))),
           waypoints: (L.bossWaypoints && L.bossWaypoints.length) ? L.bossWaypoints : [L.boss],
           wp: 0, path: [], pauseT: 0, scanBase: 0,
           face: Math.PI / 2, alert: 0, dead: false, deadT: 0, spottedPlayed: false, scanDir: 1,
@@ -1736,6 +1919,16 @@
       if (nLvl >= 121) {
         const ng = traitPool.find(g => !g.trait);
         if (ng) { ng.trait = "nervous"; ng.reactMul = 1.55; ng.name = ng.name + " 😬"; }
+      }
+      /* Level 501+ — difficulty aur badhti hai: ek aur 🦅 Door-Drishti
+         guard; Level 801+ par ek aur 😬 Jaldi-Shak guard bhi. */
+      if (nLvl >= 501) {
+        const eg2 = traitPool.find(g => !g.trait);
+        if (eg2) { eg2.trait = "eagle"; eg2.visionMul = 1.32; eg2.name = eg2.name + " 🦅"; }
+      }
+      if (nLvl >= 801) {
+        const ng2 = traitPool.find(g => !g.trait);
+        if (ng2) { ng2.trait = "nervous"; ng2.reactMul = 1.55; ng2.name = ng2.name + " 😬"; }
       }
       /* ---- Mission — har level ka kaam alag ---- */
       const msn = missionFor(nLvl);
@@ -2307,7 +2500,7 @@
         (G.mission === "ghost" ? " • 👻 Ghost Mission safal!" : "") +
         " • 🪙 +" + coins + " coins (kul " + G.coins + ")" + unlockMsg;
       document.getElementById("btnNext").disabled = G.levelIdx >= LEVELS.length - 1;
-      document.getElementById("btnNext").textContent = G.levelIdx >= LEVELS.length - 1 ? "Saare 500 Level Complete! 🎉" : "Agla Level →";
+      document.getElementById("btnNext").textContent = G.levelIdx >= LEVELS.length - 1 ? "Saare " + LEVELS.length + " Level Complete! 🎉" : "Agla Level →";
       updateHUD();
       if (!G.stars[G.levelIdx] || G.stars[G.levelIdx] < stars) G.stars[G.levelIdx] = stars;
       AudioSys.playTrigger("win", "Level complete");
@@ -3068,7 +3261,7 @@
     }
     /* ⭐ SIGNATURE — Level Start Meme (slot "bol3", Entry Dhamaka).
        ReelAudio-40054 style wala meme: har level ke start par ek
-       baar bajta hai. User ne 50 Meme Change se is slot ko apni
+       baar bajta hai. User ne 100 Meme Change se is slot ko apni
        voice ki file (1–10 sec) se badla ho to wahi file bajegi;
        jab tak change nahi kiya, abhi wala built-in sound bajta hai.
        Slot OFF ho ya level range se bahar ho to purana random
@@ -3235,7 +3428,10 @@
        ============================================================ */
     const RANGE_OPTS = [
       ["all", "Sab level"], ["1-10", "Level 1–10"], ["11-50", "Level 11–50"],
-      ["51-100", "Level 51–100"], ["100", "Sirf Bade Boss Level (100, 200, …)"]
+      ["51-100", "Level 51–100"], ["101-500", "Level 101–500"],
+      ["501-600", "Level 501–600"], ["601-700", "Level 601–700"],
+      ["701-800", "Level 701–800"], ["801-900", "Level 801–900"],
+      ["901-1000", "Level 901–1000"], ["100", "Sirf Bade Boss Level (100, 200, …)"]
     ];
     function fillRangeSelect(sel, val) {
       sel.innerHTML = "";
@@ -3247,7 +3443,7 @@
       sel.value = val || "all";
       if (sel.value !== (val || "all")) sel.value = "all";
     }
-    /* Dialogue list — saare 50 built-in clips: ON/OFF toggle,
+    /* Dialogue list — saare 100 built-in clips: ON/OFF toggle,
        level chunav, preview (OFF ho tab bhi bajta hai) */
     function buildClipList() {
       const box = document.getElementById("clipRows");
@@ -3332,7 +3528,7 @@
 
     /* ---------------- Custom sounds (IndexedDB) ----------------
        User ki apni MP3/WAV files — sirf isi device par save,
-       server par kuch upload nahi hota. Built-in 50 me nahi
+       server par kuch upload nahi hota. Built-in 100 me nahi
        gine jaate; panel me "Mere sound: X" alag dikhta hai. */
     let CUSTOM_SOUNDS = [];
     const customFlip = {};
@@ -3388,7 +3584,7 @@
           } catch (e) { res(); }
         });
       },
-      /* 50 Meme Change — badli hui files isi device ke IndexedDB
+      /* 100 Meme Change — badli hui files isi device ke IndexedDB
          me rehti hain (store "replacements", key = clipId) */
       async loadReplacements() {
         if (!this.ok) await this.open();
@@ -3486,7 +3682,7 @@
       buildCustomList();
     }
     /* ============================================================
-       50 MEME CHANGE — har built-in slot (1–50) ko user apni voice
+       100 MEME CHANGE — har built-in slot (1–100) ko user apni voice
        ki MP3/WAV file se badal sakta hai. Flow: Change → file ka
        naam + duration dikhta hai → Suno (nayi file preview) →
        Save / Cancel. Bina Save dabaye kuch save nahi hota.
@@ -3498,7 +3694,7 @@
     const SIGNATURE_ID = "bol3";
     let PENDING_MEME = null; // { clipId, file, duration, url, error }
     let pendingAudio = null;
-    const MEME_SIT_LABEL = { hide: "Chhupna", run: "Bhaagna", front: "Saamne", kill: "Kill", taunt: "Taunt", spot: "Guard ne dekh liya", search: "Guard dhoondhna", entry: "Boss entry", anger: "Boss gussa", hit: "Boss hit", defeat: "Boss haar" };
+    const MEME_SIT_LABEL = { hide: "Chhupna", run: "Bhaagna", front: "Saamne", kill: "Kill", taunt: "Taunt", spot: "Guard ne dekh liya", search: "Guard dhoondhna", entry: "Boss entry", anger: "Boss gussa", hit: "Boss hit", defeat: "Boss haar", spotted: "Spotted / Shak", start: "Level start", caught: "Pakde jaane par", win: "Jeet (Win)" };
     const MEME_SIT_BY_ID = {
       det2: "Level start / Spotted", det3: "Level start / Spotted",
       bol1: "Level start", bol3: "Level start — Signature Meme",
@@ -3525,6 +3721,7 @@
     function memeRangeLabel(clip) {
       const r = SETTINGS.ranges[clip.id] || "all";
       const rl = (RANGE_OPTS.find(o => o[0] === r) || RANGE_OPTS[0])[1];
+      if (clip.band) return "Sirf Level " + clip.band[0] + "–" + clip.band[1] + " (naya meme)";
       if (clip.id === SIGNATURE_ID) return "Har level — start par (" + rl + ")";
       if (clip.lvl !== undefined && clip.lvl !== null) return "Sirf Level " + (clip.lvl + 1);
       if (clip.cat === "boss") return "Boss levels (50, 100, 150, …)";
